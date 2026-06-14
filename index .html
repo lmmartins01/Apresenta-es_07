@@ -1,0 +1,2298 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PAI-IC · Percurso Assistencial Integrado · ULS Loures-Odivelas</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,600;1,9..144,300;1,9..144,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.6.1/reveal.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.6.1/theme/black.min.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.6.1/reveal.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<style>
+:root {
+  --azul-profundo: #05192e;
+  --azul-medio: #0a3259;
+  --azul-vivo: #1a7fc1;
+  --azul-claro: #4fb3e8;
+  --verde-escuro: #0d6b4f;
+  --verde-vivo: #1eb88a;
+  --verde-claro: #4dd9a8;
+  --verde-menta: #a8f0d8;
+  --branco: #f0f8ff;
+  --cinza-suave: #b8d4e8;
+  --ouro: #f0c040;
+  --coral: #e85d75;
+}
+
+.reveal {
+  font-family: 'Inter', system-ui, sans-serif;
+  font-size: 43px;
+  background: var(--azul-profundo);
+  color: var(--branco);
+}
+
+.reveal .slides section {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 20px 60px;
+}
+
+/* ===== BACKGROUNDS POR TIPO ===== */
+.slide-capa { background: linear-gradient(135deg, #030f1c 0%, #05192e 40%, #0a3a60 100%) !important; }
+.slide-secao { background: linear-gradient(135deg, #0d6b4f 0%, #0a4a35 60%, #051d14 100%) !important; }
+.slide-dados { background: linear-gradient(160deg, #05192e 0%, #071e38 100%) !important; }
+.slide-clinico { background: linear-gradient(160deg, #071022 0%, #0b1e3a 100%) !important; }
+.slide-digital { background: linear-gradient(160deg, #050d1f 0%, #0c1e40 100%) !important; }
+.slide-acao { background: linear-gradient(135deg, #0f3020 0%, #0a1f18 100%) !important; }
+
+/* ===== TIPOGRAFIA ===== */
+.reveal h1, .reveal h2, .reveal h3 {
+  font-family: 'Fraunces', Georgia, serif;
+  text-transform: none;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+  color: var(--branco);
+  text-shadow: 0 2px 20px rgba(0,0,0,0.5);
+}
+
+.label-secao {
+  font-family: 'Inter', sans-serif;
+  font-size: 0.38em;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--verde-claro);
+  margin-bottom: 10px;
+  display: block;
+}
+
+.subtitulo {
+  font-size: 0.48em;
+  font-weight: 400;
+  color: var(--cinza-suave);
+  margin-top: 8px;
+  line-height: 1.5;
+}
+
+/* ===== CAPA ===== */
+.capa-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 40px 0;
+}
+
+.capa-logo {
+  width: 80px; height: 80px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--verde-vivo), var(--azul-vivo));
+  display: flex; align-items: center; justify-content: center;
+  font-size: 36px;
+  margin-bottom: 28px;
+  box-shadow: 0 0 40px rgba(30,184,138,0.4);
+}
+
+.capa-titulo {
+  font-family: 'Fraunces', serif;
+  font-size: 1.3em;
+  font-weight: 600;
+  line-height: 1.05;
+  background: linear-gradient(135deg, var(--branco) 0%, var(--verde-claro) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  margin-bottom: 16px;
+}
+
+.capa-sub {
+  font-size: 0.46em;
+  color: var(--cinza-suave);
+  margin-bottom: 32px;
+  line-height: 1.6;
+}
+
+.capa-badges {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  justify-content: center;
+  margin-bottom: 28px;
+}
+
+.badge {
+  padding: 6px 16px;
+  border-radius: 20px;
+  font-size: 0.32em;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+}
+
+.badge-verde { background: rgba(30,184,138,0.2); border: 1px solid var(--verde-vivo); color: var(--verde-claro); }
+.badge-azul { background: rgba(26,127,193,0.2); border: 1px solid var(--azul-vivo); color: var(--azul-claro); }
+.badge-ouro { background: rgba(240,192,64,0.15); border: 1px solid var(--ouro); color: var(--ouro); }
+
+.capa-rodape {
+  font-size: 0.3em;
+  color: rgba(184,212,232,0.5);
+  border-top: 1px solid rgba(184,212,232,0.15);
+  padding-top: 16px;
+  width: 100%;
+  text-align: center;
+}
+
+/* ===== STAT GRID ===== */
+.stat-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  margin: 16px 0;
+}
+
+.stat-card {
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(79,179,232,0.2);
+  border-radius: 12px;
+  padding: 20px 16px;
+  text-align: center;
+  transition: all 0.3s;
+}
+
+.stat-card:hover { border-color: var(--verde-vivo); background: rgba(30,184,138,0.08); }
+
+.stat-numero {
+  font-family: 'Fraunces', serif;
+  font-size: 1.2em;
+  font-weight: 600;
+  color: var(--verde-claro);
+  display: block;
+  line-height: 1;
+}
+
+.stat-label {
+  font-size: 0.3em;
+  color: var(--cinza-suave);
+  margin-top: 6px;
+  display: block;
+  line-height: 1.4;
+}
+
+/* ===== CABEÇALHO DE SLIDE ===== */
+.slide-header {
+  border-bottom: 2px solid;
+  border-image: linear-gradient(90deg, var(--verde-vivo), var(--azul-vivo), transparent) 1;
+  padding-bottom: 12px;
+  margin-bottom: 24px;
+}
+
+.slide-header h2 {
+  font-size: 0.9em;
+  margin: 0;
+}
+
+/* ===== DOIS COLUNAS ===== */
+.duas-colunas {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  align-items: start;
+}
+
+.tres-colunas {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 16px;
+}
+
+/* ===== CARD GENÉRICO ===== */
+.card {
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(79,179,232,0.2);
+  border-radius: 12px;
+  padding: 20px;
+}
+
+.card-titulo {
+  font-size: 0.38em;
+  font-weight: 700;
+  color: var(--verde-claro);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin-bottom: 10px;
+  display: block;
+}
+
+.card-corpo {
+  font-size: 0.36em;
+  color: var(--cinza-suave);
+  line-height: 1.6;
+}
+
+/* ===== LISTA COM ÍCONE ===== */
+ul.lista-icone {
+  list-style: none;
+  margin: 0; padding: 0;
+  font-size: 0.38em;
+  color: var(--cinza-suave);
+  line-height: 2;
+}
+
+ul.lista-icone li::before {
+  content: "▸ ";
+  color: var(--verde-vivo);
+  font-weight: 700;
+}
+
+/* ===== DESTAQUE / QUOTE ===== */
+.destaque {
+  background: linear-gradient(135deg, rgba(30,184,138,0.12), rgba(26,127,193,0.08));
+  border-left: 4px solid var(--verde-vivo);
+  border-radius: 0 10px 10px 0;
+  padding: 16px 20px;
+  font-size: 0.4em;
+  color: var(--branco);
+  line-height: 1.6;
+  font-style: italic;
+  margin: 12px 0;
+}
+
+/* ===== FLUXO / DIAGRAMA ===== */
+.fluxo-container {
+  display: flex;
+  align-items: center;
+  gap: 0;
+  margin: 16px 0;
+  overflow-x: auto;
+}
+
+.fluxo-etapa {
+  background: rgba(10,50,89,0.8);
+  border: 1.5px solid var(--azul-vivo);
+  border-radius: 10px;
+  padding: 12px 14px;
+  text-align: center;
+  min-width: 120px;
+  flex: 1;
+}
+
+.fluxo-etapa.verde { border-color: var(--verde-vivo); background: rgba(13,107,79,0.3); }
+.fluxo-etapa.ouro { border-color: var(--ouro); background: rgba(240,192,64,0.1); }
+.fluxo-etapa.coral { border-color: var(--coral); background: rgba(232,93,117,0.1); }
+
+.fluxo-icone { font-size: 1.1em; display: block; margin-bottom: 4px; }
+.fluxo-nome { font-size: 0.26em; font-weight: 600; color: var(--branco); display: block; line-height: 1.3; }
+.fluxo-sub { font-size: 0.22em; color: var(--cinza-suave); display: block; margin-top: 2px; }
+
+.seta {
+  font-size: 0.6em;
+  color: var(--azul-claro);
+  padding: 0 4px;
+  flex-shrink: 0;
+}
+
+/* ===== TABELA ===== */
+.tabela-pai {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.33em;
+}
+
+.tabela-pai th {
+  background: rgba(30,184,138,0.2);
+  color: var(--verde-claro);
+  padding: 10px 12px;
+  text-align: left;
+  font-weight: 600;
+  border-bottom: 2px solid var(--verde-vivo);
+}
+
+.tabela-pai td {
+  padding: 9px 12px;
+  border-bottom: 1px solid rgba(184,212,232,0.1);
+  color: var(--cinza-suave);
+  vertical-align: top;
+}
+
+.tabela-pai tr:hover td { background: rgba(30,184,138,0.05); }
+
+.tag-eixo {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 10px;
+  font-size: 0.85em;
+  font-weight: 600;
+}
+.tag-c { background: rgba(26,127,193,0.2); color: var(--azul-claro); }
+.tag-a { background: rgba(30,184,138,0.2); color: var(--verde-claro); }
+.tag-e { background: rgba(240,192,64,0.15); color: var(--ouro); }
+.tag-p { background: rgba(232,93,117,0.15); color: var(--coral); }
+
+/* ===== PILL ===== */
+.pill {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 0.28em;
+  font-weight: 600;
+  margin: 2px;
+}
+.pill-verde { background: rgba(30,184,138,0.2); color: var(--verde-claro); border: 1px solid var(--verde-vivo); }
+.pill-azul { background: rgba(26,127,193,0.2); color: var(--azul-claro); border: 1px solid var(--azul-vivo); }
+
+/* ===== TIMELINE ===== */
+.timeline {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+  margin-top: 16px;
+}
+
+.timeline-item {
+  position: relative;
+  padding-top: 20px;
+}
+
+.timeline-item::before {
+  content: '';
+  position: absolute;
+  top: 8px; left: 50%;
+  width: 12px; height: 12px;
+  border-radius: 50%;
+  background: var(--verde-vivo);
+  transform: translateX(-50%);
+  box-shadow: 0 0 12px var(--verde-vivo);
+}
+
+.timeline-item::after {
+  content: '';
+  position: absolute;
+  top: 13px; right: 0; left: 50%;
+  height: 2px;
+  background: rgba(30,184,138,0.3);
+}
+
+.timeline-item:last-child::after { display: none; }
+
+.timeline-data {
+  font-size: 0.28em;
+  font-weight: 700;
+  color: var(--verde-vivo);
+  text-align: center;
+  display: block;
+  margin-bottom: 6px;
+}
+
+.timeline-texto {
+  font-size: 0.26em;
+  color: var(--cinza-suave);
+  text-align: center;
+  line-height: 1.4;
+  display: block;
+  background: rgba(255,255,255,0.04);
+  border-radius: 8px;
+  padding: 8px;
+}
+
+/* ===== KPI MINI CARDS ===== */
+.kpi-mini-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+  margin: 12px 0;
+}
+
+.kpi-mini {
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(79,179,232,0.2);
+  border-radius: 10px;
+  padding: 14px 10px;
+  text-align: center;
+}
+
+.kpi-mini-num {
+  font-family: 'Fraunces', serif;
+  font-size: 0.9em;
+  font-weight: 600;
+  display: block;
+  line-height: 1;
+  color: var(--verde-claro);
+}
+
+.kpi-mini-label {
+  font-size: 0.24em;
+  color: var(--cinza-suave);
+  margin-top: 4px;
+  display: block;
+  line-height: 1.3;
+}
+
+.kpi-mini-meta {
+  font-size: 0.22em;
+  color: var(--ouro);
+  display: block;
+  margin-top: 3px;
+  font-weight: 600;
+}
+
+/* ===== GRÁFICO ===== */
+.chart-wrapper {
+  position: relative;
+  height: 260px;
+  margin: 10px 0;
+}
+
+/* ===== HILLY / DIGITAL ===== */
+.hilly-card {
+  background: linear-gradient(135deg, rgba(26,127,193,0.15), rgba(30,184,138,0.08));
+  border: 1px solid rgba(79,179,232,0.3);
+  border-radius: 14px;
+  padding: 18px 20px;
+  margin: 8px 0;
+}
+
+.hilly-titulo {
+  font-size: 0.36em;
+  font-weight: 700;
+  color: var(--azul-claro);
+  margin-bottom: 8px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.hilly-corpo {
+  font-size: 0.32em;
+  color: var(--cinza-suave);
+  line-height: 1.6;
+}
+
+/* ===== ALERTA / CENÁRIO ===== */
+.cenario-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 12px;
+  margin: 12px 0;
+}
+
+.cenario-card {
+  border-radius: 12px;
+  padding: 16px;
+  text-align: center;
+}
+
+.cenario-verde { background: rgba(30,184,138,0.1); border: 1.5px solid var(--verde-vivo); }
+.cenario-ouro { background: rgba(240,192,64,0.1); border: 1.5px solid var(--ouro); }
+.cenario-coral { background: rgba(232,93,117,0.1); border: 1.5px solid var(--coral); }
+
+.cenario-titulo {
+  font-size: 0.3em;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin-bottom: 8px;
+  display: block;
+}
+
+.cenario-verde .cenario-titulo { color: var(--verde-claro); }
+.cenario-ouro .cenario-titulo { color: var(--ouro); }
+.cenario-coral .cenario-titulo { color: var(--coral); }
+
+.cenario-acao {
+  font-size: 0.28em;
+  font-weight: 700;
+  display: block;
+  margin: 8px 0 4px;
+}
+
+.cenario-verde .cenario-acao { color: var(--verde-vivo); }
+.cenario-ouro .cenario-acao { color: var(--ouro); }
+.cenario-coral .cenario-acao { color: var(--coral); }
+
+.cenario-detalhe { font-size: 0.24em; color: var(--cinza-suave); line-height: 1.4; }
+
+/* ===== BROCHURA DOENTE ===== */
+.semaforo-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 14px;
+  margin: 14px 0;
+}
+
+.sem-card {
+  border-radius: 12px;
+  padding: 16px 14px;
+  text-align: center;
+}
+
+.sem-verde { background: rgba(30,184,138,0.12); border: 2px solid var(--verde-vivo); }
+.sem-ouro { background: rgba(240,192,64,0.12); border: 2px solid var(--ouro); }
+.sem-coral { background: rgba(232,93,117,0.12); border: 2px solid var(--coral); }
+
+.sem-icone { font-size: 1.3em; display: block; margin-bottom: 6px; }
+.sem-titulo { font-size: 0.32em; font-weight: 700; margin-bottom: 6px; display: block; }
+.sem-verde .sem-titulo { color: var(--verde-vivo); }
+.sem-ouro .sem-titulo { color: var(--ouro); }
+.sem-coral .sem-titulo { color: var(--coral); }
+.sem-corpo { font-size: 0.26em; color: var(--cinza-suave); line-height: 1.5; }
+
+/* ===== SLIDE FINAL ===== */
+.final-wrapper {
+  text-align: center;
+  padding: 20px 0;
+}
+
+.final-titulo {
+  font-family: 'Fraunces', serif;
+  font-size: 1.3em;
+  background: linear-gradient(135deg, var(--branco), var(--verde-claro));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  line-height: 1.1;
+  margin-bottom: 20px;
+}
+
+.contacto-box {
+  display: inline-block;
+  background: rgba(30,184,138,0.1);
+  border: 1px solid var(--verde-vivo);
+  border-radius: 14px;
+  padding: 20px 40px;
+  font-size: 0.38em;
+  color: var(--verde-claro);
+  letter-spacing: 0.02em;
+  margin: 12px 0;
+}
+
+.equipa-row {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin: 16px 0;
+}
+
+.membro-pill {
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(79,179,232,0.2);
+  border-radius: 8px;
+  padding: 8px 16px;
+  font-size: 0.28em;
+  color: var(--cinza-suave);
+}
+
+/* ===== PROGRESS BAR ===== */
+.progress-bar {
+  height: 3px;
+  background: linear-gradient(90deg, var(--verde-vivo), var(--azul-vivo));
+  position: fixed;
+  bottom: 0; left: 0;
+  transition: width 0.3s;
+  z-index: 999;
+}
+
+/* ===== ANIMATIONS ===== */
+.reveal .slides section .fragment {
+  transition: all 0.4s ease;
+}
+
+/* ===== LINHA DIVISORA ===== */
+.divisor {
+  border: none;
+  border-top: 1px solid rgba(184,212,232,0.15);
+  margin: 12px 0;
+}
+
+/* ===== DESTAQUE NÚMERO GRANDE ===== */
+.big-number {
+  font-family: 'Fraunces', serif;
+  font-size: 2.2em;
+  font-weight: 600;
+  color: var(--verde-claro);
+  display: block;
+  line-height: 1;
+  text-shadow: 0 0 40px rgba(77,217,168,0.3);
+}
+
+/* ===== FENÓTIPO IC ===== */
+.fenotipo-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 12px;
+  margin: 12px 0;
+}
+
+.fenotipo-card {
+  border-radius: 12px;
+  padding: 16px 12px;
+  text-align: center;
+}
+
+.f-hfref { background: rgba(232,93,117,0.1); border: 1.5px solid var(--coral); }
+.f-hfmref { background: rgba(240,192,64,0.1); border: 1.5px solid var(--ouro); }
+.f-hfpef { background: rgba(30,184,138,0.1); border: 1.5px solid var(--verde-vivo); }
+
+.fenotipo-fe {
+  font-family: 'Fraunces', serif;
+  font-size: 1.1em;
+  font-weight: 600;
+  display: block;
+  line-height: 1;
+}
+
+.f-hfref .fenotipo-fe { color: var(--coral); }
+.f-hfmref .fenotipo-fe { color: var(--ouro); }
+.f-hfpef .fenotipo-fe { color: var(--verde-claro); }
+
+.fenotipo-nome {
+  font-size: 0.3em;
+  font-weight: 700;
+  display: block;
+  margin: 6px 0 4px;
+}
+.f-hfref .fenotipo-nome { color: var(--coral); }
+.f-hfmref .fenotipo-nome { color: var(--ouro); }
+.f-hfpef .fenotipo-nome { color: var(--verde-claro); }
+
+.fenotipo-rx { font-size: 0.26em; color: var(--cinza-suave); line-height: 1.5; }
+</style>
+</head>
+<body>
+
+<div class="reveal">
+<div class="slides">
+
+<!-- ============================================================ -->
+<!-- SLIDE 1 · CAPA -->
+<!-- ============================================================ -->
+<section class="slide-capa">
+  <div class="capa-wrapper">
+    <div class="capa-logo">💙</div>
+    <div class="capa-titulo">Percurso Assistencial Integrado<br>do Doente com Insuficiência Cardíaca</div>
+    <div class="capa-sub">
+      ULS Loures-Odivelas · USF da Ramada<br>
+      Uma proposta de cuidados coordenados, centrados na pessoa
+    </div>
+    <div class="capa-badges">
+      <span class="badge badge-verde">PAI-IC · ULSLO</span>
+      <span class="badge badge-azul">CSP + Hospital</span>
+      <span class="badge badge-ouro">Jornada Digital UpHill</span>
+    </div>
+    <div class="capa-rodape">
+      Dr. Luís Martins — Coordenador USF da Ramada · Junho 2026
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- SLIDE 2 · ÍNDICE -->
+<!-- ============================================================ -->
+<section class="slide-dados">
+  <div class="slide-header">
+    <span class="label-secao">Percurso da Apresentação</span>
+    <h2>O que vamos explorar hoje</h2>
+  </div>
+  <div class="duas-colunas" style="align-items:start">
+    <ul class="lista-icone">
+      <li>O desafio da IC na ULSLO</li>
+      <li>Epidemiologia e realidade local</li>
+      <li>O que é o PAI-IC e para quê</li>
+      <li>Jornada centrada no doente</li>
+      <li>Diagnóstico e fenótipos</li>
+      <li>Tratamento farmacológico</li>
+      <li>Percurso por nível de cuidados</li>
+      <li>Transição e transporte de cuidados</li>
+    </ul>
+    <ul class="lista-icone">
+      <li>Jornada digital UpHill / Hilly</li>
+      <li>Dashboard de KPIs e metas</li>
+      <li>Educação terapêutica ao doente</li>
+      <li>Recursos humanos necessários</li>
+      <li>Próximos passos e cronograma</li>
+      <li>A sua participação é essencial</li>
+    </ul>
+  </div>
+  </section>
+
+<!-- ============================================================ -->
+<!-- SECÇÃO A · CONTEXTO -->
+<!-- ============================================================ -->
+<section class="slide-secao">
+  <div style="text-align:center">
+    <span class="label-secao">Secção A</span>
+    <div style="font-family:'Fraunces',serif;font-size:1.6em;color:var(--verde-menta);line-height:1.1;margin:16px 0">
+      Porquê agora?<br>
+      <em style="font-weight:300;color:var(--branco)">O desafio que não podemos ignorar</em>
+    </div>
+    <div class="subtitulo">A prevalência, a complexidade e o impacto económico tornam urgente uma resposta coordenada</div>
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- SLIDE 3 · EPIDEMIOLOGIA NACIONAL -->
+<!-- ============================================================ -->
+<section class="slide-dados">
+  <div class="slide-header">
+    <span class="label-secao">Epidemiologia · Portugal</span>
+    <h2>A dimensão real da IC em Portugal</h2>
+  </div>
+  <div class="stat-grid">
+    <div class="stat-card">
+      <span class="stat-numero">16,54%</span>
+      <span class="stat-label">Prevalência real em ≥ 50 anos<br><em>Estudo PORTHOS 2024</em></span>
+    </div>
+    <div class="stat-card">
+      <span class="stat-numero">90%</span>
+      <span class="stat-label">Não sabiam que tinham IC<br><em>subdiagnóstico maciço</em></span>
+    </div>
+    <div class="stat-card">
+      <span class="stat-numero">15,22%</span>
+      <span class="stat-label">Fenótipo HFpEF dominante<br><em>FE preservada na população PT</em></span>
+    </div>
+  </div>
+  <div class="duas-colunas">
+    <div class="destaque">
+      A IC representa <strong>1,6% do orçamento hospitalar do SNS</strong> e 22,1% dos internados por IC são readmitidos no 1.º ano
+    </div>
+    <div class="destaque">
+      Metade das readmissões ocorre nos <strong>primeiros 3 meses após a alta</strong> — uma janela crítica de intervenção
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- SLIDE 4 · REALIDADE LOCAL ULSLO -->
+<!-- ============================================================ -->
+<section class="slide-dados">
+  <div class="slide-header">
+    <span class="label-secao">Realidade Local · ULS Loures-Odivelas</span>
+    <h2>Os nossos doentes — quem são e o que custam</h2>
+  </div>
+  <div class="stat-grid">
+    <div class="stat-card">
+      <span class="stat-numero">2 470</span>
+      <span class="stat-label">Utentes com IC codificada em 2024<br>(1,1% da população)</span>
+    </div>
+    <div class="stat-card">
+      <span class="stat-numero">59,4%</span>
+      <span class="stat-label">Recorrem ao SU<br>pelo menos 1× /ano</span>
+    </div>
+    <div class="stat-card">
+      <span class="stat-numero">5,26×</span>
+      <span class="stat-label">Risco ajustado IDRA<br>vs. população geral</span>
+    </div>
+  </div>
+  <div class="stat-grid" style="margin-top:0">
+    <div class="stat-card">
+      <span class="stat-numero">77,6</span>
+      <span class="stat-label">Idade média (anos)</span>
+    </div>
+    <div class="stat-card">
+      <span class="stat-numero">18,4</span>
+      <span class="stat-label">Diagnósticos por utente</span>
+    </div>
+    <div class="stat-card">
+      <span class="stat-numero">13,6</span>
+      <span class="stat-label">Fármacos em média</span>
+    </div>
+  </div>
+  <div class="destaque">
+    Os internamentos representam <strong>quase metade dos custos totais</strong> do PAI-IC. Uma grande parte é evitável com coordenação estruturada.
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- SLIDE 5 · 3 IMPULSOS ESTRATÉGICOS -->
+<!-- ============================================================ -->
+<section class="slide-dados">
+  <div class="slide-header">
+    <span class="label-secao">Contexto Institucional</span>
+    <h2>Três impulsos convergentes que criaram este projeto</h2>
+  </div>
+  <div class="tres-colunas">
+    <div class="card">
+      <span class="card-titulo">🏛️ Liderança Estratégica</span>
+      <div class="card-corpo">O Conselho de Administração da ULSLO identificou a IC como área prioritária pela elevada prevalência, variabilidade assistencial e elevada taxa de internamentos evitáveis.</div>
+    </div>
+    <div class="card">
+      <span class="card-titulo">🎓 Colaboração Académica</span>
+      <div class="card-corpo">Parceria com a AESE Business School (Programa Gestão e Liderança) alinhando o PAI-IC com metodologias de gestão de processos, melhoria contínua e criação de valor em saúde.</div>
+    </div>
+    <div class="card">
+      <span class="card-titulo">🤝 Mentoria Técnica</span>
+      <div class="card-corpo">A ULS Litoral Alentejano — exemplo nacional de integração e entidade piloto do JADECARE — serviu de referência metodológica e modelo de articulação CSP–Hospital–Domicílio.</div>
+    </div>
+  </div>
+  <div class="destaque">
+    Uma <strong>resposta institucional estruturada</strong>, com apoio do CA, parceria académica e benchmarking nacional.
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- SECÇÃO B · O PAI-IC -->
+<!-- ============================================================ -->
+<section class="slide-secao">
+  <div style="text-align:center">
+    <span class="label-secao">Secção B</span>
+    <div style="font-family:'Fraunces',serif;font-size:1.6em;color:var(--verde-menta);line-height:1.1;margin:16px 0">
+      O PAI-IC<br>
+      <em style="font-weight:300;color:var(--branco)">O que é, para quem, e o que muda</em>
+    </div>
+    <div class="subtitulo">Definição, população-alvo, objetivos e factores críticos de sucesso</div>
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- SLIDE 6 · O QUE É UM PAI -->
+<!-- ============================================================ -->
+<section class="slide-clinico">
+  <div class="slide-header">
+    <span class="label-secao">Definição</span>
+    <h2>O que é um Percurso Assistencial Integrado?</h2>
+  </div>
+  <div class="duas-colunas">
+    <div>
+      <div class="card" style="margin-bottom:12px">
+        <span class="card-titulo">🔗 Integração de Cuidados</span>
+        <div class="card-corpo">Articula CSP, urgência, internamento, hospital de dia e comunidade com transições fluidas entre níveis.</div>
+      </div>
+      <div class="card">
+        <span class="card-titulo">📋 Padronização</span>
+        <div class="card-corpo">Define atividades, responsabilidades e pontos críticos, reduzindo variabilidade e promovendo consistência clínica.</div>
+      </div>
+    </div>
+    <div>
+      <div class="card" style="margin-bottom:12px">
+        <span class="card-titulo">👤 Centrado na Pessoa</span>
+        <div class="card-corpo">Atende necessidades clínicas, funcionais, emocionais e sociais — valorizando doente e cuidador na decisão partilhada.</div>
+      </div>
+      <div class="card">
+        <span class="card-titulo">📊 Baseado em Evidência</span>
+        <div class="card-corpo">Alinhado com guidelines ESC 2021/2023, com mecanismos de monitorização e melhoria contínua integrados.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- SLIDE 7 · JORNADA CENTRADA NO DOENTE -->
+<!-- ============================================================ -->
+<section class="slide-clinico">
+  <div class="slide-header">
+    <span class="label-secao">Arquitectura do Percurso</span>
+    <h2>Jornada integrada centrada no doente com IC</h2>
+  </div>
+  <div class="fluxo-container">
+    <div class="fluxo-etapa">
+      <span class="fluxo-icone">🏥</span>
+      <span class="fluxo-nome">Suspeita<br>Diagnóstica</span>
+      <span class="fluxo-sub">CSP / SU</span>
+    </div>
+    <span class="seta">→</span>
+    <div class="fluxo-etapa verde">
+      <span class="fluxo-icone">🔬</span>
+      <span class="fluxo-nome">Confirmação<br>Diagnóstica</span>
+      <span class="fluxo-sub">ECG · BNP · Eco</span>
+    </div>
+    <span class="seta">→</span>
+    <div class="fluxo-etapa">
+      <span class="fluxo-icone">💊</span>
+      <span class="fluxo-nome">Início do<br>Tratamento</span>
+      <span class="fluxo-sub">CSP ou CH</span>
+    </div>
+    <span class="seta">→</span>
+    <div class="fluxo-etapa verde">
+      <span class="fluxo-icone">📱</span>
+      <span class="fluxo-nome">Jornada<br>Digital</span>
+      <span class="fluxo-sub">Hilly / UpHill</span>
+    </div>
+    <span class="seta">→</span>
+    <div class="fluxo-etapa">
+      <span class="fluxo-icone">📅</span>
+      <span class="fluxo-nome">Seguimento<br>Crónico</span>
+      <span class="fluxo-sub">CSP + HD</span>
+    </div>
+    <span class="seta">→</span>
+    <div class="fluxo-etapa ouro">
+      <span class="fluxo-icone">🏠</span>
+      <span class="fluxo-nome">Descompensação<br>Precoce</span>
+      <span class="fluxo-sub">CSP / HD / SU</span>
+    </div>
+    <span class="seta">→</span>
+    <div class="fluxo-etapa coral">
+      <span class="fluxo-icone">♥️</span>
+      <span class="fluxo-nome">Cuidados<br>Paliativos</span>
+      <span class="fluxo-sub">IC avançada</span>
+    </div>
+  </div>
+  <hr class="divisor">
+  <div class="tres-colunas" style="margin-top:8px">
+    <div class="card">
+      <span class="card-titulo">🏥 Cuidados Hospitalares</span>
+      <div class="card-corpo">Redução mortalidade CV · diagnóstico avançado · gestão comorbilidades complexas · IC agudizada</div>
+    </div>
+    <div class="card">
+      <span class="card-titulo">🏠 Cuidados Primários</span>
+      <div class="card-corpo">Melhoria qualidade de vida · diagnóstico HFpEF · início farmacológico · acompanhamento e referenciação</div>
+    </div>
+    <div class="card">
+      <span class="card-titulo">👥 Capacitação</span>
+      <div class="card-corpo">Educação terapêutica · autocuidado · integração paliativos · cuidador como parceiro</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- SLIDE 8 · OBJETIVOS PAI-IC -->
+<!-- ============================================================ -->
+<section class="slide-clinico">
+  <div class="slide-header">
+    <span class="label-secao">Objetivos</span>
+    <h2>O que o PAI-IC se propõe alcançar</h2>
+  </div>
+  <div class="duas-colunas">
+    <div>
+      <div class="card" style="margin-bottom:12px">
+        <span class="card-titulo">🗺️ Definir e Implementar</span>
+        <div class="card-corpo">Um percurso sequencial, coordenado e seguro — desde a suspeita diagnóstica até ao seguimento a longo prazo.</div>
+      </div>
+      <div class="card">
+        <span class="card-titulo">📊 Avaliar Impacto</span>
+        <div class="card-corpo">Monitorizar outcomes clínicos, utilização de recursos, segurança, eficiência e satisfação, com melhoria contínua.</div>
+      </div>
+    </div>
+    <div>
+      <div class="card" style="margin-bottom:12px">
+        <span class="card-titulo">👥 Clarificar Papéis</span>
+        <div class="card-corpo">Definir responsabilidades, recursos e atividades de cada equipa nos diferentes níveis de cuidados.</div>
+      </div>
+      <div class="card">
+        <span class="card-titulo">💪 Capacitar Doentes</span>
+        <div class="card-corpo">Avaliar e promover competências em saúde de doentes e cuidadores através de educação terapêutica estruturada.</div>
+      </div>
+    </div>
+  </div>
+  <div class="destaque">
+    <strong>Quem é incluído:</strong> Todos os adultos (≥ 18 anos) com suspeita ou diagnóstico confirmado de IC na área de influência da ULSLO
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- SECÇÃO C · CLÍNICA -->
+<!-- ============================================================ -->
+<section class="slide-secao">
+  <div style="text-align:center">
+    <span class="label-secao">Secção C</span>
+    <div style="font-family:'Fraunces',serif;font-size:1.6em;color:var(--verde-menta);line-height:1.1;margin:16px 0">
+      Clínica<br>
+      <em style="font-weight:300;color:var(--branco)">Diagnóstico, fenótipos e tratamento</em>
+    </div>
+    <div class="subtitulo">O que todos precisamos de saber</div>
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- SLIDE 9 · DIAGNÓSTICO NOS CSP -->
+<!-- ============================================================ -->
+<section class="slide-clinico">
+  <div class="slide-header">
+    <span class="label-secao">Diagnóstico · CSP</span>
+    <h2>Como diagnosticar IC nos cuidados primários</h2>
+  </div>
+  <div class="fluxo-container" style="margin-bottom:16px">
+    <div class="fluxo-etapa verde">
+      <span class="fluxo-icone">📋</span>
+      <span class="fluxo-nome">1. História Clínica</span>
+      <span class="fluxo-sub">HTA, DAC, DM, IRC, FA, obesidade</span>
+    </div>
+    <span class="seta">→</span>
+    <div class="fluxo-etapa">
+      <span class="fluxo-icone">🩺</span>
+      <span class="fluxo-nome">2. Sintomas & Sinais</span>
+      <span class="fluxo-sub">Dispneia, ortopneia, fadiga, PVJ elevada, S3, edema</span>
+    </div>
+    <span class="seta">→</span>
+    <div class="fluxo-etapa verde">
+      <span class="fluxo-icone">🔬</span>
+      <span class="fluxo-nome">3. Exames</span>
+      <span class="fluxo-sub">ECG, Rx tórax, análises, BNP</span>
+    </div>
+    <span class="seta">→</span>
+    <div class="fluxo-etapa">
+      <span class="fluxo-icone">❤️</span>
+      <span class="fluxo-nome">4. Ecocardiograma</span>
+      <span class="fluxo-sub">Confirma diagnóstico e fenótipo</span>
+    </div>
+  </div>
+  <div class="duas-colunas">
+    <div class="card">
+      <span class="card-titulo">🔑 Péptidos Natriuréticos</span>
+      <div class="card-corpo">
+        NT-proBNP ≥ 125 pg/mL ou BNP ≥ 35 pg/mL<br>
+        <strong style="color:var(--verde-claro)">Elevado valor preditivo negativo</strong> — permite excluir IC com elevada confiança se normal<br>
+        ECG normal → VPN 98% para IC-FEr, 90% para IC-FEp
+      </div>
+    </div>
+    <div class="card">
+      <span class="card-titulo">🎯 NYHA na Prática</span>
+      <div class="card-corpo">
+        <strong>I</strong> — Sem limitação habitual<br>
+        <strong>II</strong> — Limitação ligeira no esforço<br>
+        <strong>III</strong> — Limitação marcada, sintomático<br>
+        <strong>IV</strong> — Sintomas em repouso
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- SLIDE 10 · FENÓTIPOS IC -->
+<!-- ============================================================ -->
+<section class="slide-clinico" style="justify-content:space-between">
+  <div class="slide-header">
+    <span class="label-secao">Fenótipos Clínicos</span>
+    <h2>Três fenótipos — três abordagens distintas</h2>
+  </div>
+  <div class="fenotipo-grid">
+    <div class="fenotipo-card f-hfref">
+      <span class="fenotipo-fe">FE ≤ 40%</span>
+      <span class="fenotipo-nome">IC-FEr · HFrEF</span>
+      <div class="fenotipo-rx">
+        <strong style="color:var(--coral)">4 Pilares:</strong><br>
+        IECA/ARA/ARNI<br>
+        Betabloqueantes<br>
+        ARM<br>
+        iSGLT2<br>
+        <em style="color:var(--cinza-suave);font-size:0.85em">Doses alvo, sem ordem obrigatória</em>
+      </div>
+    </div>
+    <div class="fenotipo-card f-hfmref">
+      <span class="fenotipo-fe">FE 41–49%</span>
+      <span class="fenotipo-nome">IC-FEmr · HFmrEF</span>
+      <div class="fenotipo-rx">
+        <strong style="color:var(--ouro)">Terapêutica individualizada:</strong><br>
+        iSGLT2 — evidência robusta<br>
+        Diuréticos (congestão)<br>
+        Considerar IECA/ARA, BB, ARM<br>
+        <em style="color:var(--cinza-suave);font-size:0.85em">Dapagliflozina ou Empagliflozina</em>
+      </div>
+    </div>
+    <div class="fenotipo-card f-hfpef">
+      <span class="fenotipo-fe">FE ≥ 50%</span>
+      <span class="fenotipo-nome">IC-FEp · HFpEF</span>
+      <div class="fenotipo-rx">
+        <strong style="color:var(--verde-claro)">3 Eixos:</strong><br>
+        Diuréticos (congestão)<br>
+        iSGLT2 — reduzem hospitalização<br>
+        Tratar comorbilidades:<br>
+        HTA, DM, FA, DRC, ferropenia<br>
+        <em style="color:var(--cinza-suave);font-size:0.85em">Predominante em Portugal (15,22%)</em>
+      </div>
+    </div>
+  </div>
+  <div class="destaque">
+    <strong>Ferramenta H₂FPEF:</strong> IMC > 30 (2 pts) · ≥ 2 anti-HTA (1 pt) · FA (2 pts) · PSAP > 35 (1 pt) · Idade ≥ 60 (1 pt) · E/e' > 9 (1 pt) · Pontuação 0–9 → maior = mais provável HFpEF
+  </div>
+  <div style="margin-top:auto;padding-top:18px;text-align:center;border-top:1px solid rgba(79,179,232,0.25)">
+    <span style="font-size:0.45em;font-weight:600;color:var(--verde-claro);letter-spacing:0.05em">🔗 Recurso de apoio:</span>
+    <br>
+    <a href="https://gemini.google.com/share/1185309b6e80" target="_blank"
+       style="font-size:0.42em;color:var(--azul-claro);text-decoration:underline;letter-spacing:0.02em;word-break:break-all">
+      https://gemini.google.com/share/1185309b6e80
+    </a>
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- SECÇÃO D · PERCURSO POR NÍVEL -->
+<!-- ============================================================ -->
+<section class="slide-secao">
+  <div style="text-align:center">
+    <span class="label-secao">Secção D</span>
+    <div style="font-family:'Fraunces',serif;font-size:1.6em;color:var(--verde-menta);line-height:1.1;margin:16px 0">
+      O percurso<br>
+      <em style="font-weight:300;color:var(--branco)">Nível a nível, equipa a equipa</em>
+    </div>
+    <div class="subtitulo">CSP · Hospital de Dia · Consulta de IC · Urgência · Internamento · Transição de Cuidados</div>
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- SLIDE 11 · CSP — SEGUIMENTO -->
+<!-- ============================================================ -->
+<section class="slide-clinico">
+  <div class="slide-header">
+    <span class="label-secao">Cuidados de Saúde Primários</span>
+    <h2>O papel central dos CSP no seguimento da IC</h2>
+  </div>
+  <div class="duas-colunas">
+    <div>
+      <div class="card" style="margin-bottom:12px">
+        <span class="card-titulo">👨‍⚕️ Consulta Médica (semestral)</span>
+        <div class="card-corpo">Sintomas/sinais · NYHA · estilos de vida · exame objetivo · fatores de risco · revisão terapêutica · MCDTs</div>
+      </div>
+      <div class="card">
+        <span class="card-titulo">🩺 Consulta Enfermagem</span>
+        <div class="card-corpo">Teleconsulta mensal/Hilly + presencial trimestral · parâmetros vitais · educação terapêutica · escalas · autocuidado</div>
+      </div>
+    </div>
+    <div>
+      <div class="card" style="margin-bottom:12px">
+        <span class="card-titulo">🚨 Descompensação Leve/Moderada</span>
+        <div class="card-corpo">
+          1. Confirmar adesão<br>
+          2. Plano flexível de diuréticos<br>
+          3. Investigar causas secundárias (anemia, infeções, alterações tiróide)<br>
+          4. Reavaliar em 48h<br>
+          5. Sem melhoria → Equipa Transição / HD
+        </div>
+      </div>
+      <div class="card">
+        <span class="card-titulo">📄 Relatório de Transferência</span>
+        <div class="card-corpo">Da Consulta IC / HD para os CSP: contacto do cuidador · ECG/eco · fenótipo · terapêutica · PIC · plano ajuste diuréticos</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- SLIDE 12 · DESCOMPENSAÇÃO -->
+<!-- ============================================================ -->
+<section class="slide-clinico">
+  <div class="slide-header">
+    <span class="label-secao">Gestão da Descompensação</span>
+    <h2>Quando escalar? Algoritmo de decisão nos CSP</h2>
+  </div>
+  <div class="cenario-grid">
+    <div class="cenario-card cenario-verde">
+      <span class="cenario-titulo">🟢 Estável</span>
+      <div class="card-corpo" style="font-size:0.28em;color:var(--cinza-suave)">Sem sinais de alarme · manter seguimento remoto Hilly · consulta programada</div>
+    </div>
+    <div class="cenario-card cenario-ouro">
+      <span class="cenario-titulo">🟡 Descompensação Leve/Moderada</span>
+      <span class="cenario-acao">→ Gestão nos CSP</span>
+      <div class="cenario-detalhe">
+        Ganho &lt; 2 kg/semana · dispneia de esforço · edemas periféricos · cansaço moderado<br><br>
+        <strong style="color:var(--ouro)">1.º escalão:</strong> Aumentar diurético ansa 3–5 dias<br>
+        <strong style="color:var(--ouro)">2.º escalão:</strong> Tiazídico (HCTZ 25–50 mg) ou acetazolamida
+      </div>
+    </div>
+    <div class="cenario-card cenario-coral">
+      <span class="cenario-titulo">🔴 Descompensação Grave</span>
+      <span class="cenario-acao">→ Urgência</span>
+      <div class="cenario-detalhe">
+        Dispneia repouso · SpO₂ &lt; 90% · taquicardia/bradicardia mal tolerada · sinais hipoperfusão · comorbilidade agravada
+      </div>
+    </div>
+  </div>
+  <div class="destaque">
+    <strong>Regra prática:</strong> Ganho ≥ 1 kg/24h ou ≥ 2 kg/48–72h → ativar plano flexível de diuréticos + contacto com equipa de transição se sem melhoria em 48h
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- SLIDE 13 · HOSPITAL DE DIA -->
+<!-- ============================================================ -->
+<section class="slide-clinico">
+  <div class="slide-header">
+    <span class="label-secao">Hospital de Dia · HBA</span>
+    <h2>O Hospital de Dia como recurso estratégico</h2>
+  </div>
+  <div class="duas-colunas">
+    <div>
+      <span class="card-titulo" style="font-size:0.4em">📋 Critérios de Referenciação</span>
+      <ul class="lista-icone" style="font-size:0.33em;margin-top:8px">
+        <li>IC sintomática (NYHA II–IV)</li>
+        <li>Reavaliação precoce pós-alta MI/UHD</li>
+        <li>Descompensação não controlável no ambulatório</li>
+        <li>Internamentos ≥ 2 × /ano</li>
+        <li>DRC, DPOC, SAOS, depressão, anemia, DM</li>
+        <li>Baixa adesão terapêutica</li>
+        <li>Contexto socioeconómico desfavorável</li>
+      </ul>
+    </div>
+    <div>
+      <span class="card-titulo" style="font-size:0.4em">⚕️ Intervenções no HD</span>
+      <ul class="lista-icone" style="font-size:0.33em;margin-top:8px">
+        <li>Avaliação clínica completa</li>
+        <li>Revisão exames complementares pós-alta</li>
+        <li>Diuréticos EV/SC, ferro EV, correções iónicas</li>
+        <li>Reconciliação e ajuste terapêutico</li>
+        <li>Intervenção educativa (doente/cuidador)</li>
+        <li>Referenciação por Consulta IC, CSP ou SU</li>
+      </ul>
+    </div>
+  </div>
+  <div class="destaque">
+    O HD é essencial no <strong>período precoce pós-alta</strong> — titulação rápida da terapêutica, monitorização da adesão e deteção precoce de efeitos adversos.
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- SLIDE 14 · SERVIÇO DE URGÊNCIA -->
+<!-- ============================================================ -->
+<section class="slide-clinico">
+  <div class="slide-header">
+    <span class="label-secao">Serviço de Urgência</span>
+    <h2>Abordagem estruturada no SU</h2>
+  </div>
+  <div class="tres-colunas">
+    <div class="card">
+      <span class="card-titulo">🚨 Critérios de Ida ao SU</span>
+      <div class="card-corpo">
+        Falta de ar súbita e intensa · edema que agrava rapidamente · ganho ≥ 5 kg em 2–3 dias · dor precordial opressiva · arritmia sintomática · oligúria marcada
+      </div>
+    </div>
+    <div class="card">
+      <span class="card-titulo">⏱️ Observação &lt; 24h</span>
+      <div class="card-corpo">
+        IC crónica conhecida · boa resposta diurética · estabilidade hemodinâmica · sem VMNI · sem hipoperfusão · ECG sem arritmia de alto risco · suporte sociofamiliar
+      </div>
+    </div>
+    <div class="card">
+      <span class="card-titulo">🔄 Transição após SU</span>
+      <div class="card-corpo">
+        Equipa Ligações SU → Enfermeira Ligação Hospitalar<br>
+        Teleconsulta estruturada até 72h<br>
+        IC de novo ou ≥ 2 idas SU/6m → HD até 14 dias<br>
+        IC conhecida → CSP até 14 dias
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- SLIDE 15 · INTERNAMENTO -->
+<!-- ============================================================ -->
+<section class="slide-clinico">
+  <div class="slide-header">
+    <span class="label-secao">Internamento Hospitalar</span>
+    <h2>Critérios e destinos após internamento</h2>
+  </div>
+  <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:10px">
+    <div class="card" style="border-color:rgba(232,93,117,0.35)">
+      <span class="card-titulo" style="color:var(--coral)">🏥 Medicina Interna · IC Aguda Recuperável</span>
+      <div class="card-corpo">
+        Doente complexo, critérios de instabilidade (suporte respiratório/hemodinâmico) · 1.º episódio IC · IC aguda com resposta parcial ao tratamento · necessidade de procedimentos invasivos · disfunção valvular · arritmias graves · infeção intercorrente grave · alterações iónicas · DRC agudizada · incumprimento terapêutico reiterado
+      </div>
+    </div>
+    <div class="card" style="border-color:rgba(240,192,64,0.35)">
+      <span class="card-titulo" style="color:var(--ouro)">⚕️ Cuidados Intermédios</span>
+      <div class="card-corpo">
+        <strong style="color:var(--ouro)">Indicado:</strong> dispneia significativa ou instabilidade hemodinâmica necessitando aminas vasoativas · necessidade de VNI ou O₂ alto fluxo · hipoperfusão · SpO₂ &lt; 88–90% com O₂ &gt; 50% · arritmias recorrentes de difícil controlo · FR &gt; 25 cpm com musculatura acessória · FC &lt; 40 ou &gt; 130 bpm · PAS &lt; 80 mmHg · hipertensão de difícil controlo com terapêutica EV
+      </div>
+    </div>
+    <div class="card" style="border-color:rgba(30,184,138,0.35)">
+      <span class="card-titulo" style="color:var(--verde-claro)">🏠 Hospitalização Domiciliária</span>
+      <div class="card-corpo">
+        <strong style="color:var(--verde-claro)">Elegível:</strong> doentes hemodinamicamente estáveis · a cumprir antibiótico por infeção sem necessidade crescente de O₂ · disfunção renal ligeira sem hipercaliémia grave · em titulação de terapêutica<br><br>
+        <strong style="color:var(--coral)">Contraindicado:</strong> persistência de sinais de agudização após 72h de terapêutica descongestiva · FA com resposta ventricular rápida/lenta persistente
+      </div>
+    </div>
+    <div class="card" style="border-color:rgba(79,179,232,0.35)">
+      <span class="card-titulo" style="color:var(--azul-claro)">🕊️ IC Terminal · Cuidados Paliativos</span>
+      <div class="card-corpo">
+        Doentes com IC avançada sem indicação para intervenções invasivas. Internamento na Unidade de Cuidados Paliativos HBA ou Serviço de Medicina Interna.<br><br>
+        <strong style="color:var(--azul-claro)">Foco:</strong> controlo sintomático intensivo · apoio psicológico/emocional/espiritual · planeamento antecipado de cuidados · envolvimento familiar · continuidade assistencial
+      </div>
+    </div>
+  </div>
+  <div class="destaque" style="margin-top:10px">
+    <strong>Nota de Alta deve incluir:</strong> plano de seguimento com timings · alterações terapêuticas justificadas · vigilâncias recomendadas · fator precipitante · indicações para urgência
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- SLIDE 16 · TRANSIÇÃO DE CUIDADOS -->
+<!-- ============================================================ -->
+<section class="slide-clinico">
+  <div class="slide-header">
+    <span class="label-secao">Transição de Cuidados</span>
+    <h2>O processo estruturado de transição pós-alta</h2>
+  </div>
+  <div class="fluxo-container" style="flex-direction:column;gap:8px">
+    <div style="display:flex;gap:12px;align-items:center">
+      <div class="fluxo-etapa verde" style="min-width:160px">
+        <span class="fluxo-nome">📧 Comunicação Prévia</span>
+        <span class="fluxo-sub">Equipa ligação hospitalar notifica CSP por email institucional durante internamento</span>
+      </div>
+      <span class="seta">→</span>
+      <div class="fluxo-etapa" style="min-width:160px">
+        <span class="fluxo-nome">📋 Processo de Alta</span>
+        <span class="fluxo-sub">Plano de cuidados partilhado via RSE-SIGA · informação acessível a todos</span>
+      </div>
+      <span class="seta">→</span>
+      <div class="fluxo-etapa verde" style="min-width:160px">
+        <span class="fluxo-nome">⚖️ Avaliação de Risco</span>
+        <span class="fluxo-sub">Índice de LACE antes da alta · estima risco re-internamento · orienta intensidade seguimento</span>
+      </div>
+      <span class="seta">→</span>
+      <div class="fluxo-etapa ouro" style="min-width:160px">
+        <span class="fluxo-nome">📞 Seguimento 72h</span>
+        <span class="fluxo-sub">Chamada telefónica de reavaliação · agendamento Consulta Externa e/ou HD · referenciação CSP</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- SECÇÃO E · JORNADA DIGITAL -->
+<!-- ============================================================ -->
+<section class="slide-secao">
+  <div style="text-align:center">
+    <span class="label-secao">Secção E</span>
+    <div style="font-family:'Fraunces',serif;font-size:1.6em;color:var(--verde-menta);line-height:1.1;margin:16px 0">
+      Jornada Digital<br>
+      <em style="font-weight:300;color:var(--branco)">UpHill · Hilly · Monitorização Remota</em>
+    </div>
+    <div class="subtitulo">Como a tecnologia reforça o seguimento e deteta a descompensação antes da urgência</div>
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- SLIDE 17 · UPHILL — O QUE É -->
+<!-- ============================================================ -->
+<section class="slide-digital">
+  <div class="slide-header">
+    <span class="label-secao">Jornada Digital · UpHill</span>
+    <h2>A plataforma UpHill: seguimento remoto inteligente</h2>
+  </div>
+  <div class="duas-colunas">
+    <div>
+      <div class="hilly-card" style="margin-bottom:10px">
+        <div class="hilly-titulo">📲 Ativação da Jornada</div>
+        <div class="hilly-corpo">
+          <strong>Assíncrona (auto-enrolment):</strong> Envio eletrónico após contacto de contextualização. Listagem de doentes por critérios (inscrição, idade, diagnóstico ICPC-2 K77 / ICD-10 I50). Ativação progressiva.<br><br>
+          <strong>Síncrona:</strong> Ativada por profissional de saúde durante consulta clínica, por interoperabilidade com os sistemas de informação.
+        </div>
+      </div>
+      <div class="hilly-card">
+        <div class="hilly-titulo">👥 Quem pode participar</div>
+        <div class="hilly-corpo">
+          <strong>Inclusão:</strong> Adultos ≥ 18 anos, capazes de comunicar (ou cuidador), com diagnóstico IC (K77 / I50)<br>
+          <strong>Exclusão AV:</strong> Sem contacto móvel/email no RNU · recusa de participação
+        </div>
+      </div>
+    </div>
+    <div>
+      <div class="hilly-card" style="margin-bottom:10px">
+        <div class="hilly-titulo">📅 Seguimento Remoto 1 — Estável</div>
+        <div class="hilly-corpo">
+          Questionário mensal enviado ao doente via Hilly<br>
+          Ativado após enrolment inicial ou após fim do SR2 (Instável)
+        </div>
+      </div>
+      <div class="hilly-card">
+        <div class="hilly-titulo">⚡ Seguimento Remoto 2 — Instável</div>
+        <div class="hilly-corpo">
+          Questionário com recorrência adaptada após evento-chave:<br>
+          <strong>48h → 7 dias → 15 dias → 30 dias</strong><br>
+          Ativado manualmente ou por interoperabilidade após alta SU/Internamento
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- SLIDE 18 · QUESTIONÁRIO HILLY -->
+<!-- ============================================================ -->
+<section class="slide-digital">
+  <div class="slide-header">
+    <span class="label-secao">Jornada Digital · Questionário Hilly</span>
+    <h2>O que perguntamos ao doente — e o que fazemos com as respostas</h2>
+  </div>
+  <div class="duas-colunas" style="align-items:start">
+    <div>
+      <span class="card-titulo" style="font-size:0.38em">📋 17 Questões Estruturadas</span>
+      <ul class="lista-icone" style="font-size:0.3em;margin-top:6px;line-height:1.8">
+        <li>Situação geral vs. dias anteriores</li>
+        <li>Conhecimento da medicação</li>
+        <li>Tosse seca (ocasional vs. persistente)</li>
+        <li>Cansaço/dispneia no esforço e em repouso</li>
+        <li>Dificuldade em respirar ao deitar</li>
+        <li>Inchaço das pernas/tornozelos</li>
+        <li>Coração a bater rapidamente</li>
+        <li>Ganho de peso ≥ 1 kg/2d ou ≥ 3 kg/semana</li>
+        <li>Aumento da barriga</li>
+        <li>Menor diurese que o habitual</li>
+        <li>Limitação nas atividades diárias</li>
+        <li>Tonturas/visão turva/desmaios</li>
+        <li>TA sistólica e diastólica · FC</li>
+      </ul>
+    </div>
+    <div>
+      <span class="card-titulo" style="font-size:0.38em">⚡ Algoritmo de Alertas</span>
+      <div class="cenario-grid" style="grid-template-columns:1fr;gap:8px">
+        <div class="cenario-card cenario-verde" style="text-align:left;padding:10px 14px">
+          <span class="cenario-titulo" style="font-size:0.32em">🟢 Sem Aviso</span>
+          <div class="cenario-detalhe">Doente estável → manter seguimento remoto mensal</div>
+        </div>
+        <div class="cenario-card cenario-ouro" style="text-align:left;padding:10px 14px">
+          <span class="cenario-titulo" style="font-size:0.32em">🟡 Aviso Moderado</span>
+          <div class="cenario-detalhe">Situação geral pior OU dúvidas medicação OU sintomas ligeiros (≥ 2 grupos)<br>→ <strong style="color:var(--ouro)">Teleconsulta enfermagem em 48h</strong></div>
+        </div>
+        <div class="cenario-card cenario-coral" style="text-align:left;padding:10px 14px">
+          <span class="cenario-titulo" style="font-size:0.32em">🔴 Aviso Crítico</span>
+          <div class="cenario-detalhe">Ganho ≥ 1 kg/2d OU ≥ 2 sintomas graves OU misto cenário 2+3<br>→ <strong style="color:var(--coral)">Teleconsulta enfermagem em 24h</strong></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- SLIDE 19 · ALGORITMO AVISO CLÍNICO -->
+<!-- ============================================================ -->
+<section class="slide-digital">
+  <div class="slide-header">
+    <span class="label-secao">Jornada Digital · Avaliação de Avisos</span>
+    <h2>O que faz a equipa quando recebe um alerta?</h2>
+  </div>
+  <div class="fluxo-container" style="flex-direction:column;gap:10px">
+    <div style="display:flex;align-items:center;gap:10px">
+      <div class="fluxo-etapa verde" style="min-width:180px;flex:none">
+        <span class="fluxo-nome">📞 Teleconsulta Enfermagem</span>
+        <span class="fluxo-sub">Confirma sintomas · avalia gravidade</span>
+      </div>
+      <span class="seta" style="font-size:0.5em">▼</span>
+    </div>
+    <div style="display:flex;gap:10px;align-items:stretch;width:100%">
+      <div class="fluxo-etapa verde" style="flex:1">
+        <span class="fluxo-nome">✅ Manter Seguimento Remoto</span>
+        <span class="fluxo-sub">Sem sinais · dúvidas esclarecidas · sintomas ligeiros a melhorar com SOS</span>
+      </div>
+      <div class="fluxo-etapa" style="flex:1">
+        <span class="fluxo-nome">💻 Teleconsulta Médica</span>
+        <span class="fluxo-sub">Sintomas ligeiros sem SOS instituído · decisão médica após consultoria</span>
+      </div>
+      <div class="fluxo-etapa ouro" style="flex:1">
+        <span class="fluxo-nome">🏥 Consulta CSP/Hospital</span>
+        <span class="fluxo-sub">Sintomas ligeiros sem melhoria com SOS · cumpre medicação crónica</span>
+      </div>
+      <div class="fluxo-etapa coral" style="flex:1">
+        <span class="fluxo-nome">⚕️ Hospital de Dia</span>
+        <span class="fluxo-sub">Sintomas graves · muito sintomático · febre · ganho &gt; 2 kg/semana</span>
+      </div>
+      <div class="fluxo-etapa coral" style="flex:1;border-color:var(--coral)">
+        <span class="fluxo-nome">🚑 Urgência</span>
+        <span class="fluxo-sub">Dispneia repouso · dor precordial · síncope · arritmia de novo · choque CDI</span>
+      </div>
+    </div>
+  </div>
+  <div class="destaque" style="margin-top:12px">
+    <strong>Necessidade organizacional CSP:</strong> 1 vaga de consulta doença aguda reservada/dia para doentes sinalizados pelo PAI — se não usada, vai para atendimento agudo geral
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- SECÇÃO F · EDUCAÇÃO TERAPÊUTICA -->
+<!-- ============================================================ -->
+<section class="slide-clinico">
+  <div class="slide-header">
+    <span class="label-secao">Automação de Cuidados</span>
+    <h2>Aprender com quem já <em style="color:var(--verde-claro);font-style:italic">provou</em> o modelo.</h2>
+  </div>
+
+  <div style="display:grid;grid-template-columns:1.1fr 1fr;gap:32px;flex:1;align-items:start;margin-top:6px">
+
+    <!-- COLUNA ESQUERDA -->
+    <div style="display:flex;flex-direction:column;gap:14px">
+      <p style="font-size:0.38em;color:var(--cinza-suave);line-height:1.6;margin:0">
+        A <strong style="color:var(--branco)">ULS de Coimbra</strong> opera há mais de 18 meses uma
+        <strong style="color:var(--branco)">Unidade de Monitorização Remota (UMR)</strong> centralizada,
+        suportada pela plataforma UpHill, com resultados auditáveis.
+      </p>
+
+      <!-- KPI grid 2×2 -->
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+        <div style="border:1px solid rgba(79,179,232,0.25);padding:16px 18px;border-radius:4px;background:rgba(255,255,255,.02);position:relative;overflow:hidden">
+          <div style="position:absolute;left:0;top:0;width:2px;height:100%;background:linear-gradient(180deg,var(--verde-claro),transparent)"></div>
+          <div style="font-family:'Fraunces',serif;font-size:1.5em;font-weight:400;color:var(--branco);line-height:1;letter-spacing:-0.02em">3&thinsp;698</div>
+          <div style="font-size:0.28em;color:var(--cinza-suave);text-transform:uppercase;letter-spacing:0.12em;margin-top:8px">Jornadas ativas</div>
+        </div>
+        <div style="border:1px solid rgba(79,179,232,0.25);padding:16px 18px;border-radius:4px;background:rgba(255,255,255,.02);position:relative;overflow:hidden">
+          <div style="position:absolute;left:0;top:0;width:2px;height:100%;background:linear-gradient(180deg,var(--verde-claro),transparent)"></div>
+          <div style="font-family:'Fraunces',serif;font-size:1.5em;font-weight:400;color:var(--branco);line-height:1;letter-spacing:-0.02em">25&thinsp;137</div>
+          <div style="font-size:0.28em;color:var(--cinza-suave);text-transform:uppercase;letter-spacing:0.12em;margin-top:8px">Questionários enviados</div>
+        </div>
+        <div style="border:1px solid rgba(79,179,232,0.25);padding:16px 18px;border-radius:4px;background:rgba(255,255,255,.02);position:relative;overflow:hidden">
+          <div style="position:absolute;left:0;top:0;width:2px;height:100%;background:linear-gradient(180deg,var(--verde-claro),transparent)"></div>
+          <div style="font-family:'Fraunces',serif;font-size:1.5em;font-weight:400;color:var(--verde-claro);line-height:1;letter-spacing:-0.02em;font-style:italic">20%</div>
+          <div style="font-size:0.28em;color:var(--cinza-suave);text-transform:uppercase;letter-spacing:0.12em;margin-top:8px">Taxa de geração de avisos</div>
+        </div>
+        <div style="border:1px solid rgba(79,179,232,0.25);padding:16px 18px;border-radius:4px;background:rgba(255,255,255,.02);position:relative;overflow:hidden">
+          <div style="position:absolute;left:0;top:0;width:2px;height:100%;background:linear-gradient(180deg,var(--verde-claro),transparent)"></div>
+          <div style="font-family:'Fraunces',serif;font-size:1.5em;font-weight:400;color:var(--verde-claro);line-height:1;letter-spacing:-0.02em;font-style:italic">89%</div>
+          <div style="font-size:0.28em;color:var(--cinza-suave);text-transform:uppercase;letter-spacing:0.12em;margin-top:8px">Resolvidos por enfermagem</div>
+        </div>
+      </div>
+
+      <p style="font-size:0.28em;color:rgba(111,138,163,0.9);font-style:italic;line-height:1.5;margin:0">
+        Apenas 1 em cada 5 respostas gera um aviso; desses, 89% resolvem-se com recomendação de enfermagem. Apenas 1,6% terminam em referenciação ao SU.
+      </p>
+    </div>
+
+    <!-- COLUNA DIREITA -->
+    <div style="display:flex;flex-direction:column;gap:14px">
+      <div>
+        <h2 style="font-size:0.55em;margin-bottom:6px;color:var(--branco)">Estudo de custo-efetividade · subgrupo HFpEF</h2>
+        <p style="font-size:0.32em;color:var(--cinza-suave);line-height:1.55;margin:0">
+          Resultados preliminares de estudo em parceria com a <strong style="color:var(--branco)">Uppsala Health Economics</strong> e o <strong style="color:var(--branco)">Karolinska Institute</strong>, sobre o subgrupo IC com FE preservada:
+        </p>
+      </div>
+
+      <!-- 3 blocos de resultados -->
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px">
+        <div style="text-align:center;padding:18px 10px;background:rgba(19,169,129,.1);border-radius:6px;border:1px solid rgba(77,217,168,0.2)">
+          <div style="font-family:'Fraunces',serif;font-size:1.6em;color:var(--verde-claro);font-weight:400;line-height:1;letter-spacing:-0.025em">−29%</div>
+          <div style="font-size:0.26em;color:var(--cinza-suave);text-transform:uppercase;letter-spacing:0.1em;margin-top:8px;line-height:1.4">Hospitalizações</div>
+          <div style="font-size:0.24em;color:rgba(111,138,163,0.8);margin-top:5px;line-height:1.3">IRR 0,71 (IC 95%: 0,52–0,95)</div>
+        </div>
+        <div style="text-align:center;padding:18px 10px;background:rgba(19,169,129,.1);border-radius:6px;border:1px solid rgba(77,217,168,0.2)">
+          <div style="font-family:'Fraunces',serif;font-size:1.6em;color:var(--verde-claro);font-weight:400;line-height:1;letter-spacing:-0.025em">−25%</div>
+          <div style="font-size:0.26em;color:var(--cinza-suave);text-transform:uppercase;letter-spacing:0.1em;margin-top:8px;line-height:1.4">Visitas urgentes</div>
+          <div style="font-size:0.24em;color:rgba(111,138,163,0.8);margin-top:5px;line-height:1.3">IRR 0,75 (IC 95%: 0,61–0,91)</div>
+        </div>
+        <div style="text-align:center;padding:18px 10px;background:rgba(19,169,129,.1);border-radius:6px;border:1px solid rgba(77,217,168,0.2)">
+          <div style="font-family:'Fraunces',serif;font-size:1.6em;color:var(--verde-claro);font-weight:400;line-height:1;letter-spacing:-0.025em">€508</div>
+          <div style="font-size:0.26em;color:var(--cinza-suave);text-transform:uppercase;letter-spacing:0.1em;margin-top:8px;line-height:1.4">Custo por QALY</div>
+          <div style="font-size:0.24em;color:rgba(111,138,163,0.8);margin-top:5px;line-height:1.3">+0,25 QALYs ganhos</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ============ SLIDE 15: ESTRUTURA HUMANA ============ -->
+<section class="slide-secao">
+  <div style="text-align:center">
+    <span class="label-secao">Secção F</span>
+    <div style="font-family:'Fraunces',serif;font-size:1.6em;color:var(--verde-menta);line-height:1.1;margin:16px 0">
+      O doente como parceiro<br>
+      <em style="font-weight:300;color:var(--branco)">Educação terapêutica e autocuidado</em>
+    </div>
+    <div class="subtitulo">O que ensinamos, como comunicamos e o que o doente leva para casa</div>
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- SLIDE 20 · EDUCAÇÃO TERAPÊUTICA -->
+<!-- ============================================================ -->
+<section class="slide-clinico">
+  <div class="slide-header">
+    <span class="label-secao">Educação Terapêutica</span>
+    <h2>O que o doente precisa de aprender</h2>
+  </div>
+  <div class="stat-grid">
+    <div class="stat-card">
+      <span class="stat-numero" style="font-size:0.6em">🧠</span>
+      <span class="stat-label"><strong>Compreensão</strong><br>Etiologia, evolução, prognóstico, envolvimento nas decisões</span>
+    </div>
+    <div class="stat-card">
+      <span class="stat-numero" style="font-size:0.6em">⚖️</span>
+      <span class="stat-label"><strong>Monitorização</strong><br>Pesagem diária, sinais de alarme, quando contactar equipa</span>
+    </div>
+    <div class="stat-card">
+      <span class="stat-numero" style="font-size:0.6em">💊</span>
+      <span class="stat-label"><strong>Medicação</strong><br>Para que serve cada fármaco, como tomar, efeitos adversos</span>
+    </div>
+    <div class="stat-card">
+      <span class="stat-numero" style="font-size:0.6em">🥗</span>
+      <span class="stat-label"><strong>Nutrição</strong><br>Gestão líquidos, reduzir sal, peso saudável, evitar álcool</span>
+    </div>
+    <div class="stat-card">
+      <span class="stat-numero" style="font-size:0.6em">🏃</span>
+      <span class="stat-label"><strong>Atividade Física</strong><br>Exercício adaptado, qualidade do sono, apneia de sono</span>
+    </div>
+    <div class="stat-card">
+      <span class="stat-numero" style="font-size:0.6em">🧠</span>
+      <span class="stat-label"><strong>Psicologia e Família</strong><br>Ansiedade/depressão, apoio cuidador, referência psicologia</span>
+    </div>
+  </div>
+  <div class="destaque">
+    <strong>Vacinação obrigatória:</strong> Gripe · Pneumococo · COVID-19 — manter imunizações atualizadas conforme recomendações
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- SLIDE 21 · BROCHURA DO DOENTE — SEMÁFORO -->
+<!-- ============================================================ -->
+<section class="slide-clinico">
+  <div class="slide-header">
+    <span class="label-secao">Brochura do Doente · Sistema Semáforo</span>
+    <h2>O que o doente leva para casa: reconhecer sinais de alarme</h2>
+  </div>
+  <div class="semaforo-grid">
+    <div class="sem-card sem-verde">
+      <span class="sem-icone">🟢</span>
+      <span class="sem-titulo">ZONA VERDE · Seguro</span>
+      <div class="sem-corpo">
+        ✓ Sem dificuldade em respirar<br>
+        ✓ Peso estável (± 1 kg)<br>
+        ✓ Sem inchaço nas pernas<br>
+        ✓ Consegue fazer as atividades habituais<br>
+        ✓ Sem tonturas ou palpitações<br><br>
+        <strong>→ Continuar medicação. Manter hábitos saudáveis.</strong>
+      </div>
+    </div>
+    <div class="sem-card sem-ouro">
+      <span class="sem-icone">🟡</span>
+      <span class="sem-titulo">ZONA AMARELA · Atenção</span>
+      <div class="sem-corpo">
+        ⚠ Ganho de 1–2 kg em 2 dias<br>
+        ⚠ Mais inchaço nas pernas<br>
+        ⚠ Mais cansaço que o habitual<br>
+        ⚠ Precisa de mais almofadas para dormir<br>
+        ⚠ Tosse seca nova ou pior<br><br>
+        <strong>→ Contactar a equipa de saúde (CSP/Hilly). Aplicar plano de diuréticos.</strong>
+      </div>
+    </div>
+    <div class="sem-card sem-coral">
+      <span class="sem-icone">🔴</span>
+      <span class="sem-titulo">ZONA VERMELHA · Urgência</span>
+      <div class="sem-corpo">
+        🚨 Falta de ar em repouso<br>
+        🚨 Ganho ≥ 2 kg em 2 dias<br>
+        🚨 Dor no peito<br>
+        🚨 Coração muito rápido/irregular<br>
+        🚨 Confusão mental, desmaio<br>
+        🚨 Saturação &lt; 90%<br><br>
+        <strong>→ Ir ao Serviço de Urgência. Ligar 112 se não conseguir deslocar-se.</strong>
+      </div>
+    </div>
+  </div>
+  <div style="text-align:center;font-size:0.3em;color:var(--cinza-suave);margin-top:6px">
+    Folheto disponível em formato A4 dobrado (Anexo C)
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- SECÇÃO G · DASHBOARD E KPIs -->
+<!-- ============================================================ -->
+<section class="slide-secao">
+  <div style="text-align:center">
+    <span class="label-secao">Secção G</span>
+    <div style="font-family:'Fraunces',serif;font-size:1.6em;color:var(--verde-menta);line-height:1.1;margin:16px 0">
+      Medir para melhorar<br>
+      <em style="font-weight:300;color:var(--branco)">Dashboard de KPIs e metas 2026</em>
+    </div>
+    <div class="subtitulo">12 indicadores em 4 eixos — o que medimos, quando e com que metas</div>
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- SLIDE 22 · KPIs — VISÃO GERAL -->
+<!-- ============================================================ -->
+<section class="slide-dados">
+  <div class="slide-header">
+    <span class="label-secao">Dashboard · Visão Geral</span>
+    <h2>Os 12 indicadores do PAI-IC em 4 eixos</h2>
+  </div>
+  <div class="kpi-mini-grid" style="grid-template-columns:repeat(3,1fr)">
+    <div class="kpi-mini">
+      <span class="kpi-mini-num" style="font-size:0.6em;color:var(--azul-claro)">Eixo Clínico</span>
+      <span class="kpi-mini-label">Diagnóstico estruturado · Prescrição 4 pilares IC-FEr · iSGLT2 IC-FEmr/FEp · Internamentos por descompensação</span>
+    </div>
+    <div class="kpi-mini">
+      <span class="kpi-mini-num" style="font-size:0.6em;color:var(--verde-claro)">Eixo Acesso</span>
+      <span class="kpi-mini-label">Identificação utentes PAI · Acesso CSP · Articulação inter-nível · Continuidade pós-alta</span>
+    </div>
+    <div class="kpi-mini">
+      <span class="kpi-mini-num" style="font-size:0.6em;color:var(--ouro)">Eixo Eficiência</span>
+      <span class="kpi-mini-label">Contactos por utente CSP/CH · Hiper-frequentadores SU · Polimedicação · Risco de internamento</span>
+    </div>
+  </div>
+  <table class="tabela-pai" style="margin-top:10px">
+    <thead>
+      <tr>
+        <th>Eixo</th>
+        <th>Indicador</th>
+        <th>Baseline 2024</th>
+        <th>Meta 2026</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td><span class="tag-eixo tag-a">Acesso</span></td><td>Identificação utentes no PAI</td><td>2 470</td><td>2 594 (+5%)</td></tr>
+      <tr><td><span class="tag-eixo tag-e">Eficiência</span></td><td>Contactos por utente CSP/CH</td><td>19,0</td><td>18,1 (−5%)</td></tr>
+      <tr><td><span class="tag-eixo tag-e">Eficiência</span></td><td>Hiper-frequentadores SU</td><td>169 utentes</td><td>152 (−10%)</td></tr>
+      <tr><td><span class="tag-eixo tag-e">Eficiência</span></td><td>Polimedicação (&gt; 10 fármacos)</td><td>1 816</td><td>1 725 (−5%)</td></tr>
+      <tr><td><span class="tag-eixo tag-c">Clínico</span></td><td>Diagnóstico estruturado (PN + Eco FE)</td><td>n/d</td><td>50% com suspeita</td></tr>
+      <tr><td><span class="tag-eixo tag-a">Acesso</span></td><td>Utentes IC com consulta CSP</td><td>90,8%</td><td>95%</td></tr>
+      <tr><td><span class="tag-eixo tag-a">Acesso</span></td><td>Tempo espera consulta IC hospitalar</td><td>n/d</td><td>≤ 30 dias</td></tr>
+      <tr><td><span class="tag-eixo tag-a">Acesso</span></td><td>Alta → reavaliação CSP</td><td>n/d</td><td>≤ 14 dias</td></tr>
+      <tr><td><span class="tag-eixo tag-c">Clínico</span></td><td>Prescrição 4 FMP em IC-FEr</td><td>n/d</td><td>50%</td></tr>
+      <tr><td><span class="tag-eixo tag-c">Clínico</span></td><td>iSGLT2 em IC-FEmr/FEp</td><td>n/d</td><td>50%</td></tr>
+      <tr><td><span class="tag-eixo tag-p">Pessoa</span></td><td>Utentes com PIC ativo</td><td>0%</td><td>25% (≈ 618)</td></tr>
+      <tr><td><span class="tag-eixo tag-c">Clínico</span></td><td>Internamentos por descompensação</td><td>41,4%</td><td>−15% (≈ 35,2%)</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- ============================================================ -->
+<!-- SLIDE 23 · GRÁFICO KPIs -->
+<!-- ============================================================ -->
+<section class="slide-dados">
+  <div class="slide-header">
+    <span class="label-secao">Dashboard · Evolução Visual</span>
+    <h2>Progresso esperado nos indicadores estratégicos</h2>
+  </div>
+  <div class="duas-colunas" style="align-items:center">
+    <div class="chart-wrapper">
+      <canvas id="chartKpi1"></canvas>
+    </div>
+    <div class="chart-wrapper">
+      <canvas id="chartKpi2"></canvas>
+    </div>
+  </div>
+  <div class="destaque">
+    Dashboard interativo disponível em HTML com actualização trimestral · Monitorização pela Coordenação Central do PAI-IC
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- SECÇÃO H · RECURSOS HUMANOS -->
+<!-- ============================================================ -->
+<section class="slide-secao">
+  <div style="text-align:center">
+    <span class="label-secao">Secção H</span>
+    <div style="font-family:'Fraunces',serif;font-size:1.6em;color:var(--verde-menta);line-height:1.1;margin:16px 0">
+      Quem faz o quê<br>
+      <em style="font-weight:300;color:var(--branco)">Equipa, papéis e recursos necessários</em>
+    </div>
+    <div class="subtitulo">O projeto existe porque as pessoas o fazem acontecer — o papel de cada um de vós</div>
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- SLIDE 24 · EQUIPA PAI-IC -->
+<!-- ============================================================ -->
+<section class="slide-dados">
+  <div class="slide-header">
+    <span class="label-secao">Recursos Humanos</span>
+    <h2>A equipa que já está a construir o PAI-IC</h2>
+  </div>
+  <table class="tabela-pai">
+    <thead>
+      <tr>
+        <th>Componente</th>
+        <th>Profissionais</th>
+        <th>Função Principal</th>
+        <th>FTE</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Coordenação Central</strong></td>
+        <td>Dr. Luís Martins (CSP) + Dra. Olga Pereira (CH) + Ricardo Cunha (Gestão)</td>
+        <td>Governação clínica · KPIs · Relatórios</td>
+        <td>0,7–0,8</td>
+      </tr>
+      <tr>
+        <td><strong>Consulta IC Hospitalar</strong></td>
+        <td>2 MI/Cardio + 1 Enfermeiro</td>
+        <td>Avaliação · Otimização farmacológica · Decisão terapêutica</td>
+        <td>2,5–3,0</td>
+      </tr>
+      <tr>
+        <td><strong>Hospital de Dia</strong></td>
+        <td>2–3 MI + 2–3 Enfermeiros</td>
+        <td>Diuréticos EV · Ferro EV · Reavaliação pós-alta</td>
+        <td>4–6</td>
+      </tr>
+      <tr>
+        <td><strong>Gestão de Alertas Digitais</strong></td>
+        <td>Enfermeiros dedicados (Hilly)</td>
+        <td>Monitorização remota · Teleconsulta · Triagem</td>
+        <td>2,0</td>
+      </tr>
+      <tr>
+        <td><strong>Ligação Hospitalar</strong></td>
+        <td>1 Médico + 1 Enfermeiro</td>
+        <td>Gestão alta · Transição cuidados · Com. CSP</td>
+        <td>1,5–2,0</td>
+      </tr>
+      <tr>
+        <td><strong>Ligação SU</strong></td>
+        <td>1 Médico + 1 Enfermeiro</td>
+        <td>Elegibilidade · Referenciação HD/IC/CSP · Alta ≤ 24h</td>
+        <td>1,5</td>
+      </tr>
+      <tr>
+        <td><strong>Elos CSP (15 USF/UCSP)</strong></td>
+        <td>Médicos MGF + Enfermeiros de Família</td>
+        <td>Reavaliação precoce · PIC · Coordenação local</td>
+        <td>4,5–6,0</td>
+      </tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- ============================================================ -->
+<!-- SLIDE 24b · DIMENSIONAMENTO RH (adaptado do slide 16 CA) -->
+<!-- ============================================================ -->
+<section class="slide-dados">
+  <div class="slide-header">
+    <span class="label-secao">Factores Críticos de Sucesso</span>
+    <h2>O que determina se o PAI-IC funciona de verdade</h2>
+  </div>
+  <div class="stat-grid">
+    <div class="stat-card">
+      <span class="stat-numero" style="font-size:0.5em">🎓</span>
+      <span class="stat-label"><strong>Formação Multiprofissional</strong><br>Capacitação contínua, alinhamento com evidência, uniformidade de práticas</span>
+    </div>
+    <div class="stat-card">
+      <span class="stat-numero" style="font-size:0.5em">🔍</span>
+      <span class="stat-label"><strong>Identificação Precoce</strong><br>Critérios diagnósticos sistemáticos, ferramentas de estratificação de risco</span>
+    </div>
+    <div class="stat-card">
+      <span class="stat-numero" style="font-size:0.5em">🔗</span>
+      <span class="stat-label"><strong>Coordenação com Elos</strong><br>Elos de Ligação CSP e CH + Enfermeira Ligação Hospitalar</span>
+    </div>
+    <div class="stat-card">
+      <span class="stat-numero" style="font-size:0.5em">📡</span>
+      <span class="stat-label"><strong>Comunicação Eficiente</strong><br>Canais formais rápidos, bidirecionais e documentados entre equipas</span>
+    </div>
+    <div class="stat-card">
+      <span class="stat-numero" style="font-size:0.5em">📋</span>
+      <span class="stat-label"><strong>Documentação Normalizada</strong><br>Check-lists pré-alta, notas uniformizadas, registos estruturados</span>
+    </div>
+    <div class="stat-card">
+      <span class="stat-numero" style="font-size:0.5em">📊</span>
+      <span class="stat-label"><strong>Integração Digital</strong><br>Dashboard KPIs, Hilly/UpHill, RSE-SIGA, apoio à decisão clínica</span>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- SECÇÃO I · CRONOGRAMA -->
+<!-- ============================================================ -->
+<section class="slide-clinico">
+  <div class="slide-header" style="margin-bottom:18px">
+    <span class="label-secao">Roadmap de Implementação</span>
+    <h2>De zero a <em style="color:var(--verde-claro);font-style:italic">1 235 utentes</em> em 12 meses.</h2>
+  </div>
+
+  <div style="display:flex;flex-direction:column;flex:1;justify-content:space-between">
+
+    <!-- FASE 0 -->
+    <div style="display:grid;grid-template-columns:130px 1fr;gap:28px;align-items:start;padding:16px 0;border-bottom:1px solid rgba(168,194,214,0.15)">
+      <div>
+        <div style="font-family:'Inter',sans-serif;font-size:0.26em;font-weight:600;color:var(--verde-claro);letter-spacing:0.22em;text-transform:uppercase">FASE 0</div>
+        <div style="font-family:'Fraunces',serif;font-size:0.72em;color:var(--branco);margin-top:4px;line-height:1.1">Q1 2026</div>
+      </div>
+      <div>
+        <div style="font-size:0.42em;font-weight:700;color:var(--branco);margin-bottom:5px">Mobilização e arranque</div>
+        <div style="font-size:0.32em;color:var(--cinza-suave);line-height:1.55">Aprovação CA · Constituição formal das equipas · Definição de protocolos · Formação inicial · Contratação da plataforma de monitorização · Definição de KPIs e dashboards</div>
+      </div>
+    </div>
+
+    <!-- FASE 1 -->
+    <div style="display:grid;grid-template-columns:130px 1fr;gap:28px;align-items:start;padding:16px 0;border-bottom:1px solid rgba(168,194,214,0.15)">
+      <div>
+        <div style="font-family:'Inter',sans-serif;font-size:0.26em;font-weight:600;color:var(--azul-claro);letter-spacing:0.22em;text-transform:uppercase">FASE 1</div>
+        <div style="font-family:'Fraunces',serif;font-size:0.72em;color:var(--branco);margin-top:4px;line-height:1.1">Q2 2026</div>
+      </div>
+      <div>
+        <div style="font-size:0.42em;font-weight:700;color:var(--branco);margin-bottom:5px">Piloto — Cenário Conservador (300 utentes)</div>
+        <div style="font-size:0.32em;color:var(--cinza-suave);line-height:1.55">Foco nos 169 hiper-frequentadores e nos 155 utentes com probabilidade de internamento &gt;50% a 12 meses · USF Ramada como piloto · UMR ativa · Equipa de Transição operacional</div>
+      </div>
+    </div>
+
+    <!-- FASE 2 -->
+    <div style="display:grid;grid-template-columns:130px 1fr;gap:28px;align-items:start;padding:16px 0;border-bottom:1px solid rgba(168,194,214,0.15)">
+      <div>
+        <div style="font-family:'Inter',sans-serif;font-size:0.26em;font-weight:600;color:var(--azul-claro);letter-spacing:0.22em;text-transform:uppercase">FASE 2</div>
+        <div style="font-family:'Fraunces',serif;font-size:0.72em;color:var(--branco);margin-top:4px;line-height:1.1">Q3–Q4<br>2026</div>
+      </div>
+      <div>
+        <div style="font-size:0.42em;font-weight:700;color:var(--branco);margin-bottom:5px">Escala — Cenário Base (500 utentes)</div>
+        <div style="font-size:0.32em;color:var(--cinza-suave);line-height:1.55">Extensão a 8 USF/UCSP · Integração formal do Hospital de Dia · Primeira avaliação de impacto · Ajuste do modelo</div>
+      </div>
+    </div>
+
+    <!-- FASE 3 -->
+    <div style="display:grid;grid-template-columns:130px 1fr;gap:28px;align-items:start;padding:16px 0">
+      <div>
+        <div style="font-family:'Inter',sans-serif;font-size:0.26em;font-weight:600;color:var(--ouro);letter-spacing:0.22em;text-transform:uppercase">FASE 3</div>
+        <div style="font-family:'Fraunces',serif;font-size:0.72em;color:var(--branco);margin-top:4px;line-height:1.1">2027</div>
+      </div>
+      <div>
+        <div style="font-size:0.42em;font-weight:700;color:var(--branco);margin-bottom:5px">Maturação — Cenário Acelerado (1 235 utentes · 50%)</div>
+        <div style="font-size:0.32em;color:var(--cinza-suave);line-height:1.55">Cobertura nas 15 USF/UCSP · Avaliação independente de custo-efetividade · Publicação científica · Modelo replicável para outros PAI da ULSLO</div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ============ SLIDE 23: METAS 2026 ============ -->
+<section class="slide-secao">
+  <div style="text-align:center">
+    <span class="label-secao">Secção I</span>
+    <div style="font-family:'Fraunces',serif;font-size:1.6em;color:var(--verde-menta);line-height:1.1;margin:16px 0">
+      Próximos Passos<br>
+      <em style="font-weight:300;color:var(--branco)">O que já aconteceu e o que vem a seguir</em>
+    </div>
+    <div class="subtitulo">Implementação faseada e colaborativa — o cronograma que nos guia</div>
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- SLIDE 26 · CRONOGRAMA -->
+<!-- ============================================================ -->
+<section class="slide-acao">
+  <div class="slide-header">
+    <span class="label-secao">Convite à Participação</span>
+    <h2>O que precisamos de si — concretamente</h2>
+  </div>
+  <div class="duas-colunas">
+    <div>
+      <div class="card" style="border-color:rgba(30,184,138,0.4);margin-bottom:12px">
+        <span class="card-titulo">🩺 Coordenadores Médicos</span>
+        <div class="card-corpo">
+          ▸ Tornar-se Elo de Ligação da sua USF/UCSP<br>
+          ▸ Identificar e sinalizar utentes com IC para o PAI<br>
+          ▸ Aplicar critérios diagnósticos estruturados (BNP + Eco)<br>
+          ▸ Participar nas revisões interpares trimestrais<br>
+          ▸ Reportar outcomes e incidentes à coordenação
+        </div>
+      </div>
+      <div class="card" style="border-color:rgba(30,184,138,0.4)">
+        <span class="card-titulo">📊 Gestão e Coordenação</span>
+        <div class="card-corpo">
+          ▸ Garantir vaga reservada/dia para doentes PAI<br>
+          ▸ Acompanhar dashboard KPIs mensalmente<br>
+          ▸ Facilitar interoperabilidade com sistemas locais<br>
+          ▸ Apoiar necessidades de formação contínua
+        </div>
+      </div>
+    </div>
+    <div>
+      <div class="card" style="border-color:rgba(30,184,138,0.4);margin-bottom:12px">
+        <span class="card-titulo">🩹 Coordenadores de Enfermagem</span>
+        <div class="card-corpo">
+          ▸ Liderar o seguimento remoto Hilly na sua unidade<br>
+          ▸ Realizar teleconsultas estruturadas mensais<br>
+          ▸ Aplicar o sistema semáforo com o doente<br>
+          ▸ Promover adesão à medicação e autocuidado<br>
+          ▸ Escalar precocemente segundo algoritmo de alertas
+        </div>
+      </div>
+      <div class="hilly-card">
+        <div class="hilly-titulo">💡 O impacto da sua adesão</div>
+        <div class="hilly-corpo">
+          Se cada USF/UCSP tiver 1 elo de ligação médico e 1 de enfermagem ativos, cobrimos <strong>2 470 doentes</strong> com seguimento coordenado — evitando potencialmente <strong>centenas de urgências e internamentos evitáveis</strong> por ano.
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- SLIDE 28 · BENEFÍCIOS PARA OS PROFISSIONAIS -->
+<!-- ============================================================ -->
+<section class="slide-acao">
+  <div class="slide-header">
+    <span class="label-secao">Valor para os Profissionais</span>
+    <h2>O que ganha ao fazer parte do PAI-IC</h2>
+  </div>
+  <div class="tres-colunas">
+    <div class="card">
+      <span class="card-titulo">🎓 Desenvolvimento Profissional</span>
+      <div class="card-corpo">
+        Formação contínua acreditada em IC · Acesso às guidelines ESC mais recentes · Revisões interpares com especialistas hospitalares · Mentoria da ULS Litoral Alentejano
+      </div>
+    </div>
+    <div class="card">
+      <span class="card-titulo">🤝 Trabalho em Rede</span>
+      <div class="card-corpo">
+        Integração real numa equipa multidisciplinar · Comunicação direta com cardiologistas e internistas · Participação num projeto com impacto regional reconhecido · Dados para publicação científica
+      </div>
+    </div>
+    <div class="card">
+      <span class="card-titulo">📊 Visibilidade e Reconhecimento</span>
+      <div class="card-corpo">
+        Indicadores IDE favoráveis em cuidados integrados · Contribuição para IDE da unidade e PAII · Projeto no radar do CA da ULSLO · Alinhamento com PAUF 2026
+      </div>
+    </div>
+  </div>
+  <div class="duas-colunas" style="margin-top:12px">
+    <div class="destaque">
+      <strong>Para o doente:</strong> Menos urgências, menos internamentos, melhor qualidade de vida, maior literacia em saúde, e um profissional que o conhece e monitoriza.
+    </div>
+    <div class="destaque">
+      <strong>Para a instituição:</strong> Redução de custos hospitalares, melhor integração CSP–Hospital, indicadores de desempenho mais favoráveis, modelo exportável.
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- SLIDE 29 · PERGUNTAS FREQUENTES -->
+<!-- ============================================================ -->
+<section class="slide-dados">
+  <div class="slide-header">
+    <span class="label-secao">Questões Práticas</span>
+    <h2>As dúvidas mais comuns — respondidas</h2>
+  </div>
+  <div class="duas-colunas">
+    <div>
+      <div class="hilly-card" style="margin-bottom:10px">
+        <div class="hilly-titulo">❓ Isso implica muito mais trabalho?</div>
+        <div class="hilly-corpo">Não — implica trabalho diferente. O Hilly faz o seguimento passivo. A vaga reservada no CSP já existe; apenas fica atribuída a doentes PAI com prioridade. O elo de ligação é uma função, não um cargo adicional.</div>
+      </div>
+      <div class="hilly-card" style="margin-bottom:10px">
+        <div class="hilly-titulo">❓ Os doentes vão aceitar o Hilly?</div>
+        <div class="hilly-corpo">A ativação é gradual e voluntária. O protocolo UpHill prevê contacto telefónico para doentes que não respondam digitalmente. Idosos podem autorizar o cuidador a receber e responder.</div>
+      </div>
+      <div class="hilly-card">
+        <div class="hilly-titulo">❓ E se não tiver cardiologista na minha USF?</div>
+        <div class="hilly-corpo">O PAI-IC é precisamente para isso. O médico de família faz a suspeita e o diagnóstico inicial. A Consulta de IC e o HD resolvem o que é complexo — com circuito de referenciação definido e célere (≤ 30 dias).</div>
+      </div>
+    </div>
+    <div>
+      <div class="hilly-card" style="margin-bottom:10px">
+        <div class="hilly-titulo">❓ O que acontece se não aderir?</div>
+        <div class="hilly-corpo">Os doentes continuam a recorrer ao SU (59,4%/ano). A variabilidade assistencial mantém-se. Os internamentos evitáveis persistem. E os indicadores IDE de cuidados integrados ficam por alcançar.</div>
+      </div>
+      <div class="hilly-card" style="margin-bottom:10px">
+        <div class="hilly-titulo">❓ Como funciona com o SClínico?</div>
+        <div class="hilly-corpo">A codificação ICPC-2 K77 é o critério de inclusão. O RSE-SIGA é a plataforma de partilha da Nota de Alta e PIC. A interoperabilidade com o Hilly está em desenvolvimento com os SSI.</div>
+      </div>
+      <div class="hilly-card">
+        <div class="hilly-titulo">❓ Como me inscrevo como elo de ligação?</div>
+        <div class="hilly-corpo">Basta contactar a coordenação do PAI-IC — email abaixo. Uma reunião de 30 minutos é suficiente para arrancar. O kit do elo de ligação (algoritmos, check-lists, contactos) é entregue no momento.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- SLIDE 30 · EVIDÊNCIA DO IMPACTO -->
+<!-- ============================================================ -->
+<section class="slide-dados">
+  <div class="slide-header">
+    <span class="label-secao">Evidência · O que a literatura diz</span>
+    <h2>O que acontece quando os PAIs de IC funcionam</h2>
+  </div>
+  <div class="stat-grid">
+    <div class="stat-card">
+      <span class="stat-numero">−30%</span>
+      <span class="stat-label">Redução de readmissões a 30 dias com programas de gestão de IC integrados<br><em>ESC Heart Failure 2021</em></span>
+    </div>
+    <div class="stat-card">
+      <span class="stat-numero">−25%</span>
+      <span class="stat-label">Redução de mortalidade em doentes acompanhados por equipas multidisciplinares<br><em>Cochrane Review 2015</em></span>
+    </div>
+    <div class="stat-card">
+      <span class="stat-numero">+40%</span>
+      <span class="stat-label">Melhoria na adesão à medicação com suporte telefónico estruturado<br><em>Telemonitoring HF Review</em></span>
+    </div>
+  </div>
+  <div class="duas-colunas" style="margin-top:12px">
+    <div class="destaque">
+      O monitorização remota estruturada (como o Hilly) está recomendada nas ESC Guidelines 2021, com evidência de classe IIa para redução de hospitalização por IC
+    </div>
+    <div class="chart-wrapper" style="height:180px">
+      <canvas id="chartImpacto"></canvas>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- SLIDE 31 · ANEXOS DISPONÍVEIS -->
+<!-- ============================================================ -->
+<section class="slide-dados">
+  <div class="slide-header">
+    <span class="label-secao">Documentação e Anexos</span>
+    <h2>O que está já disponível para si</h2>
+  </div>
+  <div class="duas-colunas">
+    <ul class="lista-icone">
+      <li><strong>Documento PAI-IC completo</strong> — protocolo de 30 páginas</li>
+      <li><strong>Algoritmos diagnósticos</strong> — CSP, SU, HD, transição (Anexo A)</li>
+      <li><strong>Checklist pré-alta IC</strong> — 7 secções, tripla assinatura (Anexo B)</li>
+      <li><strong>Folheto doente</strong> — A4 dobrado, sistema semáforo (Anexo C)</li>
+      <li><strong>Nota de Alta padronizada</strong> — RSE-SIGA (Anexo D)</li>
+    </ul>
+    <ul class="lista-icone">
+      <li><strong>Contactos dos Elos de Ligação</strong> — todas as USF/UCSP (Anexo E)</li>
+      <li><strong>Fluxogramas de transição</strong> — SU/Int/Dom/HD/CSP (Anexo F)</li>
+      <li><strong>Dashboard KPIs interativo</strong> — HTML, atualização trimestral (Anexo G)</li>
+      <li><strong>Questionários teleconsulta</strong> — Enfermagem + Médica (Anexo H)</li>
+    </ul>
+  </div>
+  <div class="destaque">
+    Todos os documentos disponíveis em formato digital. Pedidos para: <strong>luis.m.martins@ulslod.min-saude.pt</strong>
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- SLIDE 32 · MENSAGENS-CHAVE -->
+<!-- ============================================================ -->
+<section class="slide-acao">
+  <div class="slide-header">
+    <span class="label-secao">Para Levar na Cabeça</span>
+    <h2>As 6 mensagens que importam</h2>
+  </div>
+  <div class="stat-grid">
+    <div class="stat-card">
+      <span class="stat-numero" style="font-size:0.5em">1️⃣</span>
+      <span class="stat-label">A IC na ULSLO é <strong>subestimada</strong> — 90% dos doentes não sabiam que tinham. O subdiagnóstico tem um custo humano e económico real.</span>
+    </div>
+    <div class="stat-card">
+      <span class="stat-numero" style="font-size:0.5em">2️⃣</span>
+      <span class="stat-label">Os CSP são o <strong>coração do PAI-IC</strong> — o médico de família é o pivot, não o cardiologista.</span>
+    </div>
+    <div class="stat-card">
+      <span class="stat-numero" style="font-size:0.5em">3️⃣</span>
+      <span class="stat-label">A jornada digital <strong>Hilly/UpHill</strong> multiplica a capacidade de seguimento sem aumentar proporcionalmente as consultas.</span>
+    </div>
+    <div class="stat-card">
+      <span class="stat-numero" style="font-size:0.5em">4️⃣</span>
+      <span class="stat-label">Os <strong>iSGLT2</strong> (dapagliflozina, empagliflozina) são agora a base do tratamento em TODOS os fenótipos de IC.</span>
+    </div>
+    <div class="stat-card">
+      <span class="stat-numero" style="font-size:0.5em">5️⃣</span>
+      <span class="stat-label">A <strong>transição pós-alta</strong> é a janela mais crítica — 50% das readmissões ocorrem nos 3 meses seguintes à alta.</span>
+    </div>
+    <div class="stat-card">
+      <span class="stat-numero" style="font-size:0.5em">6️⃣</span>
+      <span class="stat-label">Este projeto só funciona com <strong>elos de ligação ativos</strong> em cada unidade. O seu "sim" faz a diferença.</span>
+    </div>
+  </div>
+</section>
+
+
+</div><!-- /.slides -->
+</div><!-- /.reveal -->
+
+<script>
+Reveal.initialize({
+  hash: true,
+  center: true,
+  transition: 'fade',
+  transitionSpeed: 'slow',
+  backgroundTransition: 'fade',
+  progress: true,
+  controls: true,
+  controlsTutorial: false,
+  slideNumber: 'c/t',
+  width: 1280,
+  height: 720,
+  margin: 0.06,
+  minScale: 0.3,
+  maxScale: 1.5
+});
+
+// Gráfico 1 — Utentes identificados e meta
+Reveal.on('slidechanged', function(event) {
+  const idx = event.indexh;
+
+  if (idx === 22) { // slide KPIs gráficos (índice 0-based)
+    // Chart 1
+    const ctx1 = document.getElementById('chartKpi1');
+    if (ctx1 && !ctx1.dataset.drawn) {
+      ctx1.dataset.drawn = '1';
+      new Chart(ctx1, {
+        type: 'bar',
+        data: {
+          labels: ['Utentes no PAI', 'Acesso CSP (%)', 'Hiper-freq. SU', 'Polimedicação'],
+          datasets: [
+            {
+              label: 'Baseline 2024',
+              data: [2470, 90.8, 169, 1816],
+              backgroundColor: 'rgba(79,179,232,0.35)',
+              borderColor: 'rgba(79,179,232,0.8)',
+              borderWidth: 1.5,
+              borderRadius: 4
+            },
+            {
+              label: 'Meta 2026',
+              data: [2594, 95, 152, 1725],
+              backgroundColor: 'rgba(30,184,138,0.4)',
+              borderColor: 'rgba(30,184,138,0.9)',
+              borderWidth: 1.5,
+              borderRadius: 4
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { labels: { color: '#b8d4e8', font: { size: 11, family: 'Inter' } } },
+            title: { display: true, text: 'Acesso e Eficiência', color: '#4dd9a8', font: { size: 13, family: 'Inter', weight: '600' } }
+          },
+          scales: {
+            x: { ticks: { color: '#b8d4e8', font: { size: 10 } }, grid: { color: 'rgba(184,212,232,0.08)' } },
+            y: { ticks: { color: '#b8d4e8', font: { size: 10 } }, grid: { color: 'rgba(184,212,232,0.08)' } }
+          }
+        }
+      });
+    }
+
+    // Chart 2
+    const ctx2 = document.getElementById('chartKpi2');
+    if (ctx2 && !ctx2.dataset.drawn) {
+      ctx2.dataset.drawn = '1';
+      new Chart(ctx2, {
+        type: 'doughnut',
+        data: {
+          labels: ['Eixo Clínico', 'Eixo Acesso', 'Eixo Eficiência', 'Eixo Pessoa'],
+          datasets: [{
+            data: [4, 4, 3, 1],
+            backgroundColor: ['rgba(79,179,232,0.6)', 'rgba(30,184,138,0.6)', 'rgba(240,192,64,0.6)', 'rgba(232,93,117,0.6)'],
+            borderColor: ['#4fb3e8', '#1eb88a', '#f0c040', '#e85d75'],
+            borderWidth: 2
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { position: 'right', labels: { color: '#b8d4e8', font: { size: 11, family: 'Inter' }, boxWidth: 14 } },
+            title: { display: true, text: 'Distribuição dos 12 KPIs por Eixo', color: '#4dd9a8', font: { size: 13, family: 'Inter', weight: '600' } }
+          }
+        }
+      });
+    }
+  }
+
+  if (idx === 29) { // slide evidência impacto
+    const ctx3 = document.getElementById('chartImpacto');
+    if (ctx3 && !ctx3.dataset.drawn) {
+      ctx3.dataset.drawn = '1';
+      new Chart(ctx3, {
+        type: 'bar',
+        data: {
+          labels: ['Readmissões 30d', 'Mortalidade', 'Adesão Medicação'],
+          datasets: [
+            { label: 'Sem PAI', data: [100, 100, 100], backgroundColor: 'rgba(232,93,117,0.35)', borderColor: '#e85d75', borderWidth: 1.5, borderRadius: 4 },
+            { label: 'Com PAI', data: [70, 75, 140], backgroundColor: 'rgba(30,184,138,0.45)', borderColor: '#1eb88a', borderWidth: 1.5, borderRadius: 4 }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { labels: { color: '#b8d4e8', font: { size: 10 } } },
+            title: { display: true, text: 'Impacto Estimado (índice 100 = sem PAI)', color: '#4dd9a8', font: { size: 11 } }
+          },
+          scales: {
+            x: { ticks: { color: '#b8d4e8', font: { size: 9 } }, grid: { color: 'rgba(184,212,232,0.08)' } },
+            y: { ticks: { color: '#b8d4e8', font: { size: 9 } }, grid: { color: 'rgba(184,212,232,0.08)' } }
+          }
+        }
+      });
+    }
+  }
+});
+</script>
+</body>
+</html>
